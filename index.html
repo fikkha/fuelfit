@@ -316,6 +316,52 @@ html[dir=ltr] .flip svg{transform:scaleX(-1)}html[dir=rtl] .flip svg{transform:n
 }
 @media (max-width:759px) and (max-height:700px){.quad .tt small{-webkit-line-clamp:1}}
 
+/* ===== app feel: less scrolling, 44px targets ===== */
+html,body{overscroll-behavior-y:none}
+.hb{width:44px;height:44px}.dayn button{width:44px;height:44px}.chip{height:44px}.seg button{height:40px}
+.head{min-height:calc(62px + env(safe-area-inset-top))}
+.morebtn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;font-size:13.5px;font-weight:700;color:var(--acc)}
+.card .morebtn{border-top:1px solid var(--line)}
+.meal .mh .mtg{all:unset;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer;font-weight:700;font-size:16px}
+.meal .mh b{display:flex;align-items:center;min-height:44px;min-width:max-content}.meal .mh>span{white-space:nowrap;font-size:12.5px}
+.mtg svg,.stg svg,.dtg svg,.set[aria-expanded]>svg{width:16px!important;height:16px!important;color:var(--muted);transition:transform .2s;transform:rotate(-90deg)!important}
+.mtg[aria-expanded=true] svg,.stg[aria-expanded=true] svg,.set[aria-expanded=true]>svg{transform:rotate(90deg)!important}
+.meal .mh button:not(.mtg){height:40px;position:relative}.meal .mh button:not(.mtg)::after,.fi .x::after,.drow .x::after,.ibrow .x::after,.ebtns button::after,.stp button::after{content:"";position:absolute;inset:-4px}
+.meal .mh .mic{width:40px;min-width:40px}
+.fi .x,.ibrow .x,.drow .x{width:36px;height:36px;position:relative;display:flex;align-items:center;justify-content:center;flex:none;color:var(--muted)}
+.ebtns button,.stp button{position:relative}
+.water{align-items:flex-start}.water .wv{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.wbtns{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:5px;width:100%;margin-top:6px}.wbtns button:last-child{padding:0 8px}
+.wbtns button{height:44px;padding:0 2px;font-size:13px;white-space:nowrap}
+.dtg{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 8px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted)}
+.dtg[data-v]{position:relative}.dtg::after{content:"";position:absolute;inset:-6px}
+.totals.wk4{grid-template-columns:repeat(4,1fr)}.totals.wk4 small{display:block;font-size:10.5px;line-height:1.25}
+.prt{display:flex;gap:8px;align-items:center;margin-bottom:8px}.prt .seg{flex:1}.prt .btn{width:auto;flex:none;padding:0 12px;height:46px}
+.sec .stg{all:unset;display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}.sec .stg b{font-size:18px}
+.wkavg.cl{display:none}
+.sec>button{min-height:44px;margin:-12px 0;padding:0 4px}
+.set .seg button{min-width:44px;height:40px}
+.quad .qact button,.quad .qh,.topband .hb{position:relative}.quad .qact button::after,.topband .hb::after{content:"";position:absolute;inset:-4px}.quad .qh::after{content:"";position:absolute;inset:-6px 0}
+.chart svg{direction:ltr}
+.sheet>.btn:last-child,.sheet>.row:last-child{position:sticky;bottom:0;z-index:2}
+.sheet>.btn:last-child{box-shadow:0 0 0 8px var(--bg)}.sheet>.row:last-child{background:var(--bg);padding:8px 0;margin-bottom:-8px}
+.stp button{width:36px;height:36px}.ebtns button{height:36px}
+@media (max-width:759px){.wday .tx small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.wday{padding:6px 0}.grid2 .stat{padding:8px 10px}.grid2{gap:6px}}
+.set .seg{min-width:0!important;flex:none}.set .seg button{flex:none;padding:0 11px;height:38px;white-space:nowrap}
+@media (max-width:759px){
+ .meal.cl .fi{display:none}.meal.cl{padding-bottom:4px}.meal .mh{padding:0 2px 2px}
+ .set{padding:8px 12px;min-height:52px}.label2{margin:12px 6px 5px}
+ .fkg-card{padding:10px 12px!important;margin-bottom:6px!important}.fkg-card p{margin:3px 0 8px!important;font-size:13.5px!important}.fkg-sbtn{height:auto!important;min-height:44px;font-size:13.5px!important;line-height:1.2;padding:4px 6px}
+ .sec{margin:10px 2px 6px}
+ .grid2 .stat small{line-height:1.3}
+}
+@media (min-width:760px){
+ .wkavg.cl{display:block}.stg svg{display:none}.sec .stg{pointer-events:none}
+ .mtg svg{display:none}.meal .mh .mtg{pointer-events:none}
+ .wide2>div>.sec:first-child,.wide2>div>.label2:first-child{margin-top:2px}
+ main:not(.mhome)>.wide2{max-width:1000px}
+ .ftop{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:8px;align-items:stretch}.ftop>*{margin:0!important}.ftop .totals div{display:flex;flex-direction:column;justify-content:center}
+}
 /* FIKKHA login gate */
 html.fkg-on,html.fkg-on body{overflow:hidden}
 #fkg{position:fixed;inset:0;z-index:99999;background:#F6F8FC;color:#0A1A4F;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:inherit;transition:opacity .35s ease;color-scheme:light}
@@ -567,7 +613,7 @@ function suggest(pe){const l=lastEx(pe.id);if(!l)return null;const done=l.sets.f
  return X(`+1 تكرار على ${wOut(w)} ${wU()}`,`+1 rep at ${wOut(w)} ${wU()}`)}
 
 // ================= state =================
-let view='splash',tab='home',sheet=null,armed='',homeAnim=false,foodDay=dkey(),ob=null,progRange=30;
+let view='splash',tab='home',sheet=null,armed='',homeAnim=false,foodDay=dkey(),ob=null,progRange=30,UI={};
 let todayK=dkey();const rollDay=()=>{const t=dkey();if(t===todayK)return false;if(foodDay===todayK)foodDay=t;todayK=t;return true};
 function applyTheme(){const t=S.set.theme;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='en'?'ltr':'rtl'}
 function render(){rollDay();applyTheme();$('#app').innerHTML=view==='splash'?splashV():view==='notice'?noticeV():view==='intro'?introV():view==='ob'?obV():shell();renderSheet()}
@@ -619,11 +665,12 @@ const weekWorkouts=()=>{const from=addDays(dkey(),-6);return S.sessions.filter(s
 function foodV(){const g=goals(),k=foodDay,list=dayFoods(k),t=sum(list),wtr=waterOf(k);const isToday=k===dkey();
  const tot=(l,v,m,u='')=>`<div><b class="num">${r0(v)}</b><small>${l}</small><em class="num">/ ${r0(m)}${u}</em></div>`;
  return `<div class="dayn"><button class="flip" data-a="fday" data-v="-1">${I.chevr}</button><b>${isToday?X('اليوم','Today'):fmtD(k)}</b><button class="flip" data-a="fday" data-v="1" ${isToday?'disabled style="opacity:.35"':''}>${I.chev}</button></div>
- <div class="totals">${tot(X('سعرة','kcal'),t.kcal,g.kcal)}${tot(X('بروتين','protein'),t.p,g.p,'g')}${tot(X('كارب','carbs'),t.c,g.c,'g')}${tot(X('دهون','fat'),t.f,g.f,'g')}${tot(X('ألياف','fiber'),t.fib,g.fib,'g')}</div>
- <div class="water"><span class="qi" style="background:#4AA3FF">${I.drop}</span><div class="wv"><b class="num">${vOut(wtr)}</b> <small>/ ${vOut(g.water)} ${vU()} · ${X('سوائل','fluids')}</small><div class="wbtns"><button data-a="water" data-v="150">+${vOut(150)}</button><button data-a="water" data-v="250">+${vOut(250)}</button><button data-a="water" data-v="330">+${vOut(330)}</button><button data-a="water" data-v="500">+${vOut(500)}</button><button data-a="drinkSheet">${X('مشروب…','Drink…')}</button></div></div></div>
- ${(S.water[k]||[]).length?`<div class="meal"><div class="mh"><b>${X('المشروبات','Drinks')}</b><span>${(S.water[k]||[]).length}</span></div>${(S.water[k]||[]).slice().reverse().map(w=>`<div class="fi"><div class="tx">${esc(X(...(DRINKS.find(d=>d[0]===w.kind)||DRINKS[0]).slice(1)))}<small>${new Date(w.t).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div><span class="k num">${vOut(w.ml)} ${vU()}</span><button class="x" data-a="delWater" data-v="${w.id}">${I.x}</button></div>`).join('')}</div>`:''}
+ <div class="ftop"><div class="totals">${tot(X('سعرة','kcal'),t.kcal,g.kcal)}${tot(X('بروتين','protein'),t.p,g.p,'g')}${tot(X('كارب','carbs'),t.c,g.c,'g')}${tot(X('دهون','fat'),t.f,g.f,'g')}${tot(X('ألياف','fiber'),t.fib,g.fib,'g')}</div>
+ <div class="water"><span class="qi" style="background:#4AA3FF">${I.drop}</span><div class="wv"><b class="num">${vOut(wtr)}</b> <small>/ ${vOut(g.water)} ${vU()} · ${X('سوائل','fluids')}</small>${(S.water[k]||[]).length?`<button class="dtg" data-a="tg" data-v="drinks">${X('المشروبات','Drinks')} <span class="num">${(S.water[k]||[]).length}</span> ${I.chev}</button>`:''}<div class="wbtns"><button data-a="water" data-v="150">+${vOut(150)}</button><button data-a="water" data-v="250">+${vOut(250)}</button><button data-a="water" data-v="330">+${vOut(330)}</button><button data-a="water" data-v="500">+${vOut(500)}</button><button data-a="drinkSheet">${X('مشروب…','Drink…')}</button></div></div></div></div>
+ ${(S.water[k]||[]).length&&UI.drinks?`<div class="meal"><div class="mh"><b>${X('المشروبات','Drinks')}</b><span>${(S.water[k]||[]).length}</span></div>${(S.water[k]||[]).slice().reverse().map(w=>`<div class="fi"><div class="tx">${esc(X(...(DRINKS.find(d=>d[0]===w.kind)||DRINKS[0]).slice(1)))}<small>${new Date(w.t).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div><span class="k num">${vOut(w.ml)} ${vU()}</span><button class="x" data-a="delWater" data-v="${w.id}">${I.x}</button></div>`).join('')}</div>`:''}
  <div class="wide2">${MEALS.map(([m,ar,en])=>{const its=list.filter(f=>f.meal===m);const st=sum(its);if(m==='custom'&&!its.length)return '';
-  return `<div class="meal"><div class="mh"><b>${X(ar,en)}</b><span class="num">${r0(st.kcal)} ${X('سعرة','kcal')}</span>${its.length?`<button class="mic" data-a="saveMeal" data-v="${m}" aria-label="${X('احفظ الوجبة','Save meal')}" title="${X('احفظ الوجبة','Save meal')}">${I.star}</button>`:((S.foods[addDays(k,-1)]||[]).some(f=>f.meal===m)?`<button data-a="repeatMeal" data-v="${m}" aria-label="${X('كرّر وجبة أمس','Same as yesterday')}" style="background:var(--card2);color:var(--ink)">${I.copy}${X('أمس','Yesterday')}</button>`:'')}<button data-a="addFood" data-v="${m}">${I.plus}${X('أضف','Add')}</button></div>
+  const op=UI['m:'+m]!=null?UI['m:'+m]:(isToday&&m===autoMeal());
+  return `<div class="meal${its.length&&!op?' cl':''}"><div class="mh"><b>${its.length?`<button class="mtg" data-a="mtg" data-v="${m}" aria-expanded="${op}">${X(ar,en)} <span class="pill p-off num">${its.length}</span>${I.chev}</button>`:X(ar,en)}</b><span class="num">${r0(st.kcal)} ${X('سعرة','kcal')}</span>${its.length?`<button class="mic" data-a="saveMeal" data-v="${m}" aria-label="${X('احفظ الوجبة','Save meal')}" title="${X('احفظ الوجبة','Save meal')}">${I.star}</button>`:((S.foods[addDays(k,-1)]||[]).some(f=>f.meal===m)?`<button data-a="repeatMeal" data-v="${m}" aria-label="${X('كرّر وجبة أمس','Same as yesterday')}" style="background:var(--card2);color:var(--ink)">${I.copy}${X('أمس','Yesterday')}</button>`:'')}<button data-a="addFood" data-v="${m}">${I.plus}${X('أضف','Add')}</button></div>
   ${its.map(f=>`<div class="fi"><div class="tx">${esc(f.name)}${f.q&&f.q!==1?` ×${f.q}`:''}<small>${[esc(f.serving||''),f.p?X('بروتين ','Protein ')+r0(f.p*(f.q||1))+'g':'',f.demo?'DEMO':''].filter(Boolean).join(' · ')}</small></div><span class="k num">${r0(f.kcal*(f.q||1))}</span><button class="x" data-a="delFood" data-v="${f.id}">${I.x}</button></div>`).join('')}</div>`}).join('')}
  <button class="btn ghost sm" data-a="addFood" data-v="custom">${I.plus}${X('وجبة إضافية','Extra meal')}</button></div>
  <div class="sec"><b>${X('ملخص الأسبوع','This week')}</b><span>${X('متوسط الأيام المسجلة','Average of logged days')}</span></div>${weekNut()}
@@ -631,20 +678,21 @@ function foodV(){const g=goals(),k=foodDay,list=dayFoods(k),t=sum(list),wtr=wate
 function weekNut(){const days=[];for(let i=6;i>=0;i--){const k=addDays(dkey(),-i);const l=S.foods[k]||[];if(l.length)days.push(sum(l))}const g=goals();
  if(!days.length)return `<div class="empty">${X('لا توجد أيام مسجلة هذا الأسبوع','No logged days this week')}</div>`;
  const a=days.reduce((x,d)=>{for(const k in d)x[k]+=d[k];return x},{kcal:0,p:0,c:0,f:0,fib:0});const n=days.length;
- return `<div class="card" style="padding:4px 12px"><div class="kv"><span>${X('أيام مسجلة','Logged days')}</span><b class="num">${n} / 7</b></div><div class="kv"><span>${X('متوسط السعرات','Avg calories')}</span><b class="num">${r0(a.kcal/n)} / ${g.kcal}</b></div><div class="kv"><span>${X('متوسط البروتين','Avg protein')}</span><b class="num">${r0(a.p/n)} / ${g.p} g</b></div><div class="kv"><span>${X('متوسط الألياف','Avg fiber')}</span><b class="num">${r0(a.fib/n)} / ${g.fib} g</b></div></div>`}
+ return `<div class="totals wk4"><div><b class="num">${n}</b><small>${X('أيام مسجلة','Logged days')}</small><em class="num">/ 7</em></div><div><b class="num">${r0(a.kcal/n)}</b><small>${X('متوسط السعرات','Avg calories')}</small><em class="num">/ ${g.kcal}</em></div><div><b class="num">${r0(a.p/n)}</b><small>${X('متوسط البروتين','Avg protein')}</small><em class="num">/ ${g.p} g</em></div><div><b class="num">${r0(a.fib/n)}</b><small>${X('متوسط الألياف','Avg fiber')}</small><em class="num">/ ${g.fib} g</em></div></div>`}
 
+const moreBtn=(k,n)=>`<button class="morebtn" data-a="tg" data-v="${k}">${UI[k]?X('عرض أقل','Show less'):X('عرض الكل','Show all')+` <span class="num">(${n})</span>`}</button>`;
 // ================= workout tab =================
 function workV(){if(!S.plan)return `<div class="empty"><b>${X('لا توجد خطة بعد','No plan yet')}</b>${X('أنشئ ملفك لنصمم لك خطة قابلة للتعديل.','Set up your profile (goal, days, equipment) and we’ll build an editable plan.')}</div><button class="btn" data-a="editProfile">${X('أنشئ ملفك','Set up profile')}</button>`;
  const p=S.plan,tp=todayPlan(),dows=[X('أحد','Sun'),X('اثنين','Mon'),X('ثلاثاء','Tue'),X('أربعاء','Wed'),X('خميس','Thu'),X('جمعة','Fri'),X('سبت','Sat')];
  return `${S.active?`<button class="btn" data-a="openSession">${I.play}${X('أكمل التمرين الحالي','Continue the current workout')}</button>`:''}
  <div class="gymw"><button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('صوّر الجهاز','What’s this machine?')}</b><small>${X('اسمه وطريقة استخدامه','Snap it and we’ll tell you')}</small></span></button><button class="gymb" data-a="cdOpen">${I.heart}<span><b>${X('سجّل كارديو','Log cardio')}</b><small>${X('من الجهاز أو الساعة','Snap machine or watch')}</small></span></button></div>
  <p class="why keep" style="margin:-2px 4px 8px;display:flex;align-items:center;gap:6px">${I.pic.replace('<svg','<svg style="width:15px;height:15px;color:var(--acc);flex:none"')}${X('اضغط اسم التمرين تشوف صورته','Tap an exercise name to see it')}</p>
- <div class="plan"><div class="sec" style="margin-top:2px"><b>${X(TPL[p.tpl].ar,TPL[p.tpl].en)}</b><button data-a="tplSheet">${X('تغيير القالب','Change template')}</button></div>
+ <div class="wide2"><div><div class="plan"><div class="sec" style="margin-top:2px"><b>${X(TPL[p.tpl].ar,TPL[p.tpl].en)}</b><button data-a="tplSheet">${X('تغيير القالب','Change template')}</button></div>
  ${p.days.map((d,i)=>`<button class="wday ${tp&&!tp.rest&&tp.i===i?'today':''}" style="width:100%;text-align:start" data-a="dayDetail" data-v="${i}"><span class="d"><b>${dows[p.sched[i]]}</b></span><span class="tx"><b>${dayName(d)}</b><small>${d.ex.map(e=>exName(e.id)).slice(0,3).join('، ')}${d.ex.length>3?'…':''}</small></span>${I.chev.replace('<svg','<svg style="width:18px;height:18px;color:var(--muted)"')}</button>`).join('')}
  <div class="info" style="margin-bottom:2px">${I.info}<span>${X('بقية الأيام راحة. توقف قبل الإجهاد التام بتكرار أو اثنين.','Other days are rest. A starting plan built on your goal and experience — not one “world standard”. Adjust freely, and stop 1–2 reps before failure.')}</span></div></div>
- ${cdCard()}
+ </div><div>${cdCard()}
  <div class="sec"><b>${X('السجل','History')}</b><span>${S.sessions.length}</span></div>
- ${S.sessions.length?S.sessions.slice().reverse().slice(0,20).map(s=>{const sets=s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0);return `<div class="drow"><span class="qi" style="background:#33C27F">${I.check}</span><div class="tx"><b>${esc(s.name)}</b><small>${fmtD(s.date)} · ${sets} ${X('مجموعة','sets')} · ${s.dur||0} ${X('د','min')}${s.demo?' · DEMO':''}</small></div></div>`}).join(''):`<div class="empty">${X('لا توجد تمارين مسجلة','No workouts logged yet')}</div>`}`}
+ ${S.sessions.length?S.sessions.slice().reverse().slice(0,UI.hist?20:3).map(s=>{const sets=s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0);return `<div class="drow"><span class="qi" style="background:#33C27F">${I.check}</span><div class="tx"><b>${esc(s.name)}</b><small>${fmtD(s.date)} · ${sets} ${X('مجموعة','sets')} · ${s.dur||0} ${X('د','min')}${s.demo?' · DEMO':''}</small></div></div>`}).join('')+(S.sessions.length>3?moreBtn('hist',Math.min(20,S.sessions.length)):''):`<div class="empty">${X('لا توجد تمارين مسجلة','No workouts logged yet')}</div>`}</div></div>`}
 
 // ================= progress tab =================
 function weightChart(){const from=addDays(dkey(),-(progRange-1));const l=sortedW().filter(w=>w.d>=from);
@@ -660,47 +708,47 @@ function progV(){const k=dkey(),g=goals(),c=calc(S.profile);
  const thisW=wk[0][2],lastW=wk[1][2];
  let kc=0,pr=0,n=0,wt=0,wn=0;for(let i=0;i<7;i++){const d=addDays(k,-i);const l=S.foods[d]||[];if(l.length){const s=sum(l);kc+=s.kcal;pr+=s.p;n++}const w=waterOf(d);if(w){wt+=w;wn++}}
  const hk=S.health;const hrL=hk.hr.length?hk.hr[hk.hr.length-1]:null;
- return `<div class="seg" style="margin-bottom:8px">${[[30,X('٣٠ يوم','30 days')],[90,X('٩٠ يوم','90 days')],[365,X('سنة','1 year')]].map(([v,l])=>`<button class="${progRange===v?'on':''}" data-a="range" data-v="${v}">${l}</button>`).join('')}</div>
+ return `<div class="wide2"><div><div class="prt"><div class="seg">${[[30,X('٣٠ يوم','30 days')],[90,X('٩٠ يوم','90 days')],[365,X('سنة','1 year')]].map(([v,l])=>`<button class="${progRange===v?'on':''}" data-a="range" data-v="${v}">${l}</button>`).join('')}</div><button class="btn soft sm" data-a="weightSheet">${I.plus}${X('سجّل وزن','Log weight')}</button></div>
  ${weightChart()}
  <div class="info">${I.info}<span>${X('الوزن اليومي يتغير ١–٢ كغ بسبب الماء والأكل، وهذا ليس دهونًا. تابع متوسط الأسبوع.','Daily weight can swing 1–2 kg with water, salt, food and digestion — that isn’t fat. Watch the weekly average.')}</span></div>
- <button class="btn soft sm" data-a="weightSheet" style="margin-bottom:6px">${I.plus}${X('سجّل وزن','Log weight')}</button>
- ${ibCard()}
+ ${ibCard()}</div><div>
  <div class="sec"><b>${X('ملخص الأسبوع','Weekly summary')}</b><span>${X('آخر ٧ أيام','Last 7 days')}</span></div>
  <div class="grid2"><div class="stat"><small>${X('تمارين','Workouts')}</small><b class="num">${weekWorkouts()}</b> <em>/ ${S.plan?S.plan.days.length:'—'}</em></div><div class="stat"><small>${X('متوسط السعرات','Avg calories')}</small><b class="num">${n?r0(kc/n):'—'}</b> <em>/ ${g.kcal}</em></div><div class="stat"><small>${X('متوسط البروتين','Avg protein')}</small><b class="num">${n?r0(pr/n):'—'}</b> <em>/ ${g.p} g</em></div><div class="stat"><small>${X('متوسط الماء','Avg fluids')}</small><b class="num">${wn?vOut(wt/wn):'—'}</b> <em>${vU()}</em></div>
- ${(w=>`<div class="stat" style="grid-column:1/-1"><small>${X('كارديو هذا الأسبوع','Cardio this week')}</small><b class="num">${w.n?r0(w.min):'—'}</b> <em>${X('دقيقة','min')}${w.n?` · ${w.n} ${X('مرات','sessions')} · ~${r0(w.kcal)} kcal`:''}</em></div>`)(cdWeek())}<div class="stat" style="grid-column:1/-1"><small>${X('متوسط وزن هذا الأسبوع مقارنة بالسابق','This week’s average weight vs last week')}</small><b class="num">${thisW?wOut(thisW)+' '+wU():'—'}</b> <em>${thisW&&lastW?(thisW-lastW>=0?'+':'')+r1(wOut(thisW)-wOut(lastW))+' '+wU():''}</em></div></div>
- <div class="sec"><b>${X('متوسطات أسبوعية','Weekly averages')}</b></div><div class="card" style="padding:2px 12px">${wk.map(([f,t,a])=>`<div class="kv"><span>${fmtD(f)} – ${fmtD(t)}</span><b class="num">${a?wOut(a)+' '+wU():'—'}</b></div>`).join('')}</div>
+ ${(w=>`<div class="stat"><small>${X('كارديو هذا الأسبوع','Cardio this week')}</small><b class="num">${w.n?r0(w.min):'—'}</b> <em>${X('دقيقة','min')}${w.n?` · ${w.n} ${X('مرات','sessions')} · ~${r0(w.kcal)} kcal`:''}</em></div>`)(cdWeek())}<div class="stat"><small>${X('متوسط وزن هذا الأسبوع مقارنة بالسابق','This week’s average weight vs last week')}</small><b class="num">${thisW?wOut(thisW)+' '+wU():'—'}</b> <em>${thisW&&lastW?(thisW-lastW>=0?'+':'')+r1(wOut(thisW)-wOut(lastW))+' '+wU():''}</em></div></div>
+ <div class="sec"><button class="stg" data-a="tg" data-v="wkavg" aria-expanded="${!!UI.wkavg}"><b>${X('متوسطات أسبوعية','Weekly averages')}</b>${I.chev}</button><span class="num">${thisW?wOut(thisW)+' '+wU():''}</span></div><div class="card wkavg${UI.wkavg?'':' cl'}" style="padding:2px 12px">${wk.map(([f,t,a])=>`<div class="kv"><span>${fmtD(f)} – ${fmtD(t)}</span><b class="num">${a?wOut(a)+' '+wU():'—'}</b></div>`).join('')}</div>
  ${S.set.bmi&&c?`<div class="sec"><b>${X('مؤشر كتلة الجسم (BMI)','Body mass index (BMI)')}</b><span class="pill p-est">${X('فحص تقريبي','rough screen')}</span></div><div class="card" style="padding:10px 12px"><div class="big num">${c.bmi} <small>${BMICAT(c.bmi)}</small></div><p class="why">${X('مؤشر BMI لا يفرق بين العضل والدهون، وهو تقريبي وليس تشخيصًا.','BMI can’t tell muscle from fat or show where fat is stored — a rough screen only, not a diagnosis.')}</p></div>`:''}
  <div class="sec"><b>Apple Health / Watch</b><span class="pill ${hk.lastSync?'p-hk':'p-off'}">${hk.lastSync?X('بيانات مستوردة','imported data'):X('غير متصل','not connected')}</span></div>
  <div class="card" style="padding:10px 12px">${hk.lastSync?`<div class="kv"><span>${X('آخر نبض مستورد','Last imported heart rate')}</span><b class="num">${hrL?esc(r0(hrL[1]))+' bpm · '+new Date(hrL[0]).toLocaleString(LOC(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—'}</b></div><div class="kv"><span>${X('طاقة نشطة اليوم','Active energy today')}</span><b class="num">${esc((hk.energy.find(e=>e[0]===k)||[0,'—'])[1])} kcal</b></div><div class="kv"><span>${X('خطوات اليوم','Steps today')}</span><b class="num">${esc((hk.steps.find(e=>e[0]===k)||[0,'—'])[1])}</b></div><div class="kv"><span>${X('تمارين مستوردة','Imported workouts')}</span><b class="num">${hk.workouts.length}</b></div><p class="why">${X('من Apple Health للعرض فقط، ولا تُضاف لسعراتك.','From Apple Health via a Shortcut — shown for information only and not added to your calories.')}</p>`
- :`<button class="set" style="border:0;padding:4px 0" data-a="hkSheet"><div class="tx" style="font-size:14px">${X('غير مربوط — طريقة الربط','Not linked — see how')}</div>${I.chev}</button>`}</div>`}
+ :`<button class="set" style="border:0;padding:4px 0" data-a="hkSheet"><div class="tx" style="font-size:14px">${X('غير مربوط — طريقة الربط','Not linked — see how')}</div>${I.chev}</button>`}</div></div></div>`}
 
 // ================= account tab =================
 const seg=(a,opts,cur)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${cur===v?'on':''}" data-a="${a}" data-v="${v}">${l}</button>`).join('')}</div>`;
 function meV(){const p=S.profile,c=calc(p),g=goals();
- return `${typeof FKG!=='undefined'?FKG.card():''}
+ return `<div class="wide2"><div>${typeof FKG!=='undefined'?FKG.card():''}
  <p class="label2">${X('ملفي وأهدافي','Profile & goals')}</p>
  <div class="card">${p?`<button class="set" data-a="editProfile"><span class="si">${I.user}</span><div class="tx">${(eg=>X(GOALS[eg][0],GOALS[eg][1]))(GOALS[c&&c.goal]?c.goal:GOALS[p.goal]?p.goal:'maint')}${p.preg&&p.goal&&p.goal!=='maint'?` <small style="display:inline">${X('(بسبب الحالة الصحية)','(due to health status)')}</small>`:''}<small>${p.age} ${X('سنة','y')} · ${hOut(p.h)} · ${wOut(p.w)} ${wU()} · ${X(ACT[p.act||'light'][1],ACT[p.act||'light'][2])}</small></div>${I.chev}</button>`:`<button class="set" data-a="editProfile"><span class="si">${I.user}</span><div class="tx">${X('أنشئ ملفك','Set up your profile')}<small>${X('لحساب احتياجك وخطتك','To estimate your needs and build your plan')}</small></div>${I.chev}</button>`}
  <button class="set" data-a="goalSheet"><span class="si">${I.target}</span><div class="tx">${X('أهدافي اليومية','Daily goals')}<small class="num">${g.kcal} kcal · P ${g.p} · C ${g.c} · F ${g.f} · ${X('ألياف','fiber')} ${g.fib} · ${vOut(g.water)} ${vU()}${g.custom?' · '+X('معدّلة يدويًا','custom'):''}</small></div>${I.chev}</button>
  <button class="set" data-a="ibOpen"><span class="si">${I.scale}</span><div class="tx">${X('الإنبادي (اختياري)','InBody (optional)')}<small>${S.inbody.length?(l=>`${fmtD(l.d)} · ${l.bf!=null?X('دهون','fat')+' '+l.bf+'%':''}`)(S.inbody[S.inbody.length-1]):X('صوّرها أو ارفعها لتعديل برنامجك','Snap or upload it and your plan adapts')}</small></div>${I.chev}</button>
  ${c?`<button class="set" data-a="estSheet"><span class="si">${I.info}</span><div class="tx">${X('كيف حسبنا احتياجك؟','How we estimated your needs')}<small>${c.formula} · BMR ${c.bmr} · TDEE ${c.tdee}</small></div>${I.chev}</button>`:''}</div>
- <p class="label2">${X('الإعدادات','Settings')}</p>
+ </div><div><p class="label2">${X('الإعدادات','Settings')}</p>
  <div class="card"><div class="set"><span class="si">${I.globe}</span><div class="tx">${X('اللغة','Language')}</div>${seg('setLang',[['ar','العربية'],['en','English']],S.lang)}</div>
  <div class="set"><span class="si">${I.moon}</span><div class="tx">${X('الوضع','Appearance')}</div>${seg('setTheme',[['auto',X('تلقائي','Auto')],['light',X('صباحي','Light')],['dark',X('مسائي','Dark')]],S.set.theme)}</div>
- <div class="set"><span class="si">${I.scale}</span><div class="tx">${X('الوزن','Weight')}</div>${seg('setW',[['kg','kg'],['lb','lb']],U().w)}</div>
+ <button class="set" data-a="tg" data-v="units" aria-expanded="${!!UI.units}"><span class="si">${I.ruler}</span><div class="tx">${X('الوحدات','Units')}<small class="num">${U().w} · ${U().h==='ft'?'ft-in':'cm'} · ${U().v}${S.set.bmi?' · BMI':''}</small></div>${I.chev}</button>
+ ${UI.units?`<div class="set"><span class="si">${I.scale}</span><div class="tx">${X('الوزن','Weight')}</div>${seg('setW',[['kg','kg'],['lb','lb']],U().w)}</div>
  <div class="set"><span class="si">${I.ruler}</span><div class="tx">${X('الطول','Height')}</div>${seg('setH',[['cm','cm'],['ft','ft-in']],U().h)}</div>
  <div class="set"><span class="si">${I.drop}</span><div class="tx">${X('السوائل','Fluids')}</div>${seg('setV',[['ml','ml'],['oz','oz']],U().v)}</div>
- <div class="set"><span class="si">${I.chart}</span><div class="tx">${X('عرض BMI','Show BMI')}<small>${X('اختياري — فحص تقريبي','Optional — rough screen')}</small></div>${seg('setBmi',[['0',X('لا','Off')],['1',X('نعم','On')]],S.set.bmi?'1':'0')}</div>
- <button class="set" data-a="waterRem"><span class="si">${I.bell}</span><div class="tx">${X('تذكير الماء','Water reminders')}<small>${X('تذكيرات يومية في تقويم هاتفك','Adds daily reminders to your phone calendar')}</small></div>${I.chev}</button></div>
- <p class="label2">Apple Health / Watch</p>
- <div class="card"><button class="set" data-a="hkSheet"><span class="si" style="background:var(--green-soft);color:var(--green)">${I.heart}</span><div class="tx">${S.health.lastSync?X('بيانات مستوردة','Imported data'):X('غير متصل','Not connected')}<small>${S.health.lastSync?new Date(S.health.lastSync).toLocaleString(LOC()):X('متطلبات الربط','What does connecting need?')}</small></div>${I.chev}</button></div>
+ <div class="set"><span class="si">${I.chart}</span><div class="tx">${X('عرض BMI','Show BMI')}<small>${X('اختياري — فحص تقريبي','Optional — rough screen')}</small></div>${seg('setBmi',[['0',X('لا','Off')],['1',X('نعم','On')]],S.set.bmi?'1':'0')}</div>`:''}
+ <button class="set" data-a="waterRem"><span class="si">${I.bell}</span><div class="tx">${X('تذكير الماء','Water reminders')}<small>${X('تذكيرات يومية في تقويم هاتفك','Adds daily reminders to your phone calendar')}</small></div>${I.chev}</button>
+ <button class="set" data-a="hkSheet"><span class="si" style="background:var(--green-soft);color:var(--green)">${I.heart}</span><div class="tx">Apple Health / Watch · ${S.health.lastSync?X('بيانات مستوردة','Imported data'):X('غير متصل','Not connected')}<small>${S.health.lastSync?new Date(S.health.lastSync).toLocaleString(LOC()):X('متطلبات الربط','What does connecting need?')}</small></div>${I.chev}</button></div>
  <p class="label2">${X('بياناتك','Your data')} <small style="font-weight:400">· ${X('محفوظة على هذا الجهاز فقط','stored on this device only')}</small></p>
  <div class="card"><button class="set" data-a="privacy"><span class="si">${I.shield}</span><div class="tx">${X('الخصوصية والتنبيه الصحي','Privacy & health notice')}</div>${I.chev}</button>
  <button class="set" data-a="loadDemo"><span class="si">${I.spark}</span><div class="tx">${X('تحميل بيانات تجريبية','Load demo data')}<small>${X('مكتوب عليها DEMO','Marked as DEMO')}</small></div></button>
- <button class="set" data-a="expData"><span class="si">${I.copy}</span><div class="tx">${X('تصدير بياناتي','Export my data')}<small>${X('ملف نسخة احتياطية (JSON)','Backup file (JSON)')}</small></div></button>
+ <button class="set" data-a="tg" data-v="more" aria-expanded="${!!UI.more||armed==='wipe'}"><span class="si">${I.gear}</span><div class="tx">${X('المزيد','More')}<small>${X('تصدير · استيراد · المقدمة · حذف','Export · Import · Intro · Delete')}</small></div>${I.chev}</button>
+ ${UI.more||armed==='wipe'?`<button class="set" data-a="expData"><span class="si">${I.copy}</span><div class="tx">${X('تصدير بياناتي','Export my data')}<small>${X('ملف نسخة احتياطية (JSON)','Backup file (JSON)')}</small></div></button>
  <button class="set" data-a="impData"><span class="si">${I.note}</span><div class="tx">${X('استيراد بيانات','Import data')}<small>${X('يستبدل بياناتك الحالية بعد التأكيد','Replaces your current data after you confirm')}</small></div></button><input type="file" id="impFile" accept="application/json,.json" hidden>
  <button class="set" data-a="replay"><span class="si">${I.play}</span><div class="tx">${X('عرض المقدمة مجددًا','Replay the intro')}</div></button>
- <button class="set" data-a="wipe"><span class="si" style="background:var(--red-soft);color:var(--red)">${I.trash}</span><div class="tx" style="color:var(--red)">${armed==='wipe'?X('متأكد؟ سيُحذف كل شيء وتخرج من حسابك','Sure? Everything will be deleted and you’ll be signed out'):X('حذف كل البيانات','Delete all data')}</div></button></div>
- <p class="empty" style="font-size:12.5px">FUELFIT — ${X('نسخة تجريبية · الفكرة والتطوير: عبدالرحمن الفهد','trial version · Idea & development: Abdulrahman Al-Fahad')}<br><span class="fakkah" style="margin-top:6px;color:var(--ink)">${NOTCH}FIKKHA</span></p>`}
+ <button class="set" data-a="wipe"><span class="si" style="background:var(--red-soft);color:var(--red)">${I.trash}</span><div class="tx" style="color:var(--red)">${armed==='wipe'?X('متأكد؟ سيُحذف كل شيء وتخرج من حسابك','Sure? Everything will be deleted and you’ll be signed out'):X('حذف كل البيانات','Delete all data')}</div></button>`:''}</div>
+ <p class="empty" style="font-size:12.5px">FUELFIT — ${X('نسخة تجريبية · الفكرة والتطوير: عبدالرحمن الفهد','trial version · Idea & development: Abdulrahman Al-Fahad')}<br><span class="fakkah" style="margin-top:6px;color:var(--ink)">${NOTCH}FIKKHA</span></p></div></div>`}
 
 // ================= onboarding =================
 const OBN=6;
@@ -838,9 +886,8 @@ function drinkSheet(){const s=sheet;return `<h3>${I.drop.replace('<svg','<svg st
  <p class="why">${X('المشروبات تُحسب سوائل؛ إذا فيها سعرات سجّلها في الأكل أيضًا.','Drinks count as fluids. If they have calories (juice, milk, sugar), log them in food too.')}</p>
  <button class="btn" style="margin-top:10px" data-a="saveDrink">${I.check}${X('أضف','Add')}</button>`}
 function daySheet(){const d=S.plan.days[sheet.i];return `<h3>${I.dumb.replace('<svg','<svg style="width:22px;height:22px;color:#33C27F"')} ${dayName(d)}</h3>
- ${d.ex.map((e,j)=>`<div class="ex"><div class="eh"><div class="tx"><b class="exl" data-exl="${e.id}">${esc(exName(e.id))}</b><small>${esc(X(EX[e.id][2],EX[e.id][3]))} · ${eqName(EX[e.id][4])}</small></div></div>
- <div class="ebtns" style="flex-wrap:wrap"><span class="stp"><button data-a="pSets" data-v="${j}" data-d="-1">−</button><span class="num">${e.sets} ${X('مج','sets')}</span><button data-a="pSets" data-v="${j}" data-d="1">+</button></span><span class="stp"><span class="num">${e.lo}–${e.hi} ${e.unit==='reps'?X('تكرار','reps'):e.unit==='s'?X('ث','s'):X('د','min')}</span></span><span class="stp"><span class="num">${e.rest?X(`راحة ${e.rest}ث`,`rest ${e.rest}s`):''}</span></span>
- ${e.subs&&e.subs.length?`<button data-a="pSwap" data-v="${j}">${I.swap}${X('بديل','Swap')}</button>`:''}</div></div>`).join('')}
+ ${d.ex.map((e,j)=>`<div class="ex"><div class="eh"><div class="tx"><b class="exl" data-exl="${e.id}">${esc(exName(e.id))}</b><small>${esc(X(EX[e.id][2],EX[e.id][3]))} · ${eqName(EX[e.id][4])}</small></div>${e.subs&&e.subs.length?`<span class="ebtns" style="margin:0"><button data-a="pSwap" data-v="${j}">${I.swap}${X('بديل','Swap')}</button></span>`:''}</div>
+ <div class="ebtns" style="flex-wrap:wrap"><span class="stp"><button data-a="pSets" data-v="${j}" data-d="-1">−</button><span class="num">${e.sets} ${X('مج','sets')}</span><button data-a="pSets" data-v="${j}" data-d="1">+</button></span><span class="stp"><span class="num">${e.lo}–${e.hi} ${e.unit==='reps'?X('تكرار','reps'):e.unit==='s'?X('ث','s'):X('د','min')}</span></span><span class="stp"><span class="num">${e.rest?X(`راحة ${e.rest}ث`,`rest ${e.rest}s`):''}</span></span></div></div>`).join('')}
  <button class="btn" data-a="startW" data-v="${sheet.i}">${I.play}${X('ابدأ هذا التمرين','Start this workout')}</button>`}
 const eqName=e=>({barbell:X('بار','Barbell'),dumbbell:X('دمبل','Dumbbell'),machine:X('جهاز','Machine'),cable:X('كيبل','Cable'),bodyweight:X('وزن الجسم','Bodyweight'),band:X('مطاط','Band')}[e]||e);
 function tplSheet(){const p=S.profile||{};return `<h3>${X('اختر القالب','Choose a template')}</h3><p class="why" style="margin-bottom:8px">${X('كلها قابلة للتعديل، والتمارين حسب أدواتك وإصاباتك.','All are starting points you can edit. Exercises follow your equipment and injuries.')}</p>
@@ -899,6 +946,7 @@ function importData(file){const rd=new FileReader();rd.onload=()=>{let j;try{j=J
 
 // ================= actions =================
 const A={
+ tg(v){UI[v]=!UI[v];render()},
  skipSplash(){endSplash()},
  noticeOk(){S.flags.notice=true;save();view='intro';render()},
  introNext(){S.flags.intro=true;save();if(!S.profile){obStart();return}view='app';render()},
@@ -949,6 +997,7 @@ const A={
  doSaveMeal(){const items=dayFoods(foodDay).filter(f=>f.meal===sheet.meal).map(f=>Object.assign({},f,{id:uid()}));S.saved.push({id:uid(),name:($('#smName').value||'').trim()||X('وجبة','Meal'),items});save();sheet=null;renderSheet();toast(X('حُفظت الوجبة','Meal saved'))},
  useSaved(id){const sm=S.saved.find(x=>x.id===id);if(!sm)return;sm.items.forEach(f=>dayFoods(foodDay).push(Object.assign({},f,{id:uid(),meal:sheet.meal,t:Date.now()})));save();sheet=null;render();toast(X('أُضيفت الوجبة','Meal added'))},
  repeatMeal(m){const y=(S.foods[addDays(foodDay,-1)]||[]).filter(f=>f.meal===m);if(!y.length)return toast(X('لا يوجد أكل في هذه الوجبة أمس','Nothing logged for this meal yesterday'));y.forEach(f=>dayFoods(foodDay).push(Object.assign({},f,{id:uid(),t:Date.now()})));save();render();toast(X('أُضيف أكل الأمس','Added yesterday’s meal'))},
+ mtg(m){const k='m:'+m;UI[k]=!(UI[k]!=null?UI[k]:(foodDay===dkey()&&m===autoMeal()));render()},
  fday(v){const n=addDays(foodDay,+v);if(n>dkey())return;foodDay=n;render()},
  water(v){const k=tab==='food'?foodDay:dkey();(S.water[k]=S.water[k]||[]).push({id:uid(),t:Date.now(),ml:+v,kind:'water'});save();render();toast(X(`+${vOut(+v)} ${vU()}`,`+${vOut(+v)} ${vU()}`))},
  drinkSheet(){sheet={t:'drink',kind:'water',ml:250};renderSheet()},
@@ -1114,7 +1163,7 @@ function ibCard(){const L=S.inbody;
  const st=(k,lbl,u,gd)=>l[k]==null?'':`<div class="stat"><small>${lbl}</small><b class="num">${ibOut(k,l[k])}</b><em> ${u}</em>${d(k,gd)}</div>`;
  return `<div class="sec"><b>${X('الإنبادي','InBody')}</b><button data-a="ibOpen">${I.plus.replace('<svg','<svg style="width:15px;height:15px;vertical-align:-3px"')} ${X('أضف','Add')}</button></div>
  <div class="grid2">${st('bf',X('الدهون','Body fat'),'%',true)}${st('smm',X('العضل','Muscle'),wU(),false)}${st('fm',X('كتلة الدهون','Fat mass'),wU(),true)}${st('bmr',X('معدل الحرق','BMR'),'kcal',false)}</div>
- <div class="card" style="padding:2px 12px;margin-top:8px">${L.slice().reverse().map(r=>`<div class="ibrow"><button class="tx" style="text-align:start" data-a="ibView" data-v="${r.id}">${fmtD(r.d)}<small> · ${r.w!=null?wOut(r.w)+' '+wU():''}${r.bf!=null?' · '+X('دهون','fat')+' '+r.bf+'%':''}${r.smm!=null?' · '+X('عضل','muscle')+' '+wOut(r.smm):''}</small></button>${I.chev.replace('<svg','<svg style="width:16px;height:16px;color:var(--muted)"')}<button class="x" data-a="ibDel" data-v="${r.id}" aria-label="${X('احذف','Delete')}">${I.trash}</button></div>`).join('')}</div>
+ <div class="card" style="padding:2px 12px;margin-top:8px">${L.slice().reverse().slice(0,UI.ibh?999:3).map(r=>`<div class="ibrow"><button class="tx" style="text-align:start" data-a="ibView" data-v="${r.id}">${fmtD(r.d)}<small> · ${r.w!=null?wOut(r.w)+' '+wU():''}${r.bf!=null?' · '+X('دهون','fat')+' '+r.bf+'%':''}${r.smm!=null?' · '+X('عضل','muscle')+' '+wOut(r.smm):''}</small></button>${I.chev.replace('<svg','<svg style="width:16px;height:16px;color:var(--muted)"')}<button class="x" data-a="ibDel" data-v="${r.id}" aria-label="${X('احذف','Delete')}">${I.trash}</button></div>`).join('')}${L.length>3?moreBtn('ibh',L.length):''}</div>
  <p class="why">${pv?X('المقارنة مع الإنبادي السابق (الأخضر = تحسّن). اضغط التاريخ للتفاصيل.','Above compares with your previous InBody (green = better). Tap a date for details.'):X('اضغط التاريخ للتفاصيل.','Tap the date for details.')}</p>`}
 function ibvSheet(){const L=S.inbody,i=L.findIndex(r=>r.id===sheet.id);if(i<0){sheet=null;return ''}const r=L[i],pv=i>0?L[i-1]:null,f0=L[0];
  const good={w:null,bf:true,smm:false,fm:true,bmr:false,vf:true};
@@ -1195,7 +1244,7 @@ function cdReadInputs(){if(!sheet||sheet.t!=='cd'||!sheet.v)return;document.quer
 document.addEventListener('change',e=>{if(e.target.matches('[data-cd]')){cdReadInputs();const p=$('#cdEst');if(p)p.innerHTML=cdEstLine(sheet.v)}});
 function cdCard(){const L=S.cardio,w=cdWeek();if(!L.length)return '';
  return `<div class="sec"><b>${X('الكارديو','Cardio')}</b><span>${X('هذا الأسبوع','This week')}: <bdi dir="ltr">${r0(w.min)} ${X('د','min')} · ~${r0(w.kcal)} kcal</bdi></span></div>
- <div class="card" style="padding:2px 12px;margin-bottom:6px">${L.slice().reverse().slice(0,8).map(r=>`<div class="ibrow"><div class="tx">${X(CDT[r.type]?CDT[r.type][0]:'كارديو',CDT[r.type]?CDT[r.type][1]:'Cardio')} · <span class="num">${cdDur(r.min)}</span><small> · ${fmtD(r.d)}${r.km?` · <bdi dir="ltr">${r.km} km</bdi>`:''} · <bdi dir="ltr">${r.kcal>0?r.kcal:'~'+cdKcal(r)} kcal</bdi>${r.incline?` · <bdi dir="ltr">${r.incline}%</bdi>`:''}</small></div><button class="x" data-a="cdDel" data-v="${r.id}" aria-label="${X('احذف','Delete')}">${I.trash}</button></div>`).join('')}</div>
+ <div class="card" style="padding:2px 12px;margin-bottom:6px">${L.slice().reverse().slice(0,UI.cd?8:3).map(r=>`<div class="ibrow"><div class="tx">${X(CDT[r.type]?CDT[r.type][0]:'كارديو',CDT[r.type]?CDT[r.type][1]:'Cardio')} · <span class="num">${cdDur(r.min)}</span><small> · ${fmtD(r.d)}${r.km?` · <bdi dir="ltr">${r.km} km</bdi>`:''} · <bdi dir="ltr">${r.kcal>0?r.kcal:'~'+cdKcal(r)} kcal</bdi>${r.incline?` · <bdi dir="ltr">${r.incline}%</bdi>`:''}</small></div><button class="x" data-a="cdDel" data-v="${r.id}" aria-label="${X('احذف','Delete')}">${I.trash}</button></div>`).join('')}${L.length>3?moreBtn('cd',Math.min(8,L.length)):''}</div>
  <p class="why" style="margin:0 4px 6px">${X('سعرات الكارديو لا تُضاف إلى أكلك اليومي.','Cardio calories aren’t added to your food budget (to avoid double counting).')}</p>`}
 Object.assign(A,{
  cdOpen(){sheet={t:'cd',st:'pick'};renderSheet()},
