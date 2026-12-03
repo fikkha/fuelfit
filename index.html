@@ -149,7 +149,6 @@ html[dir=rtl] .flip svg{transform:scaleX(-1)}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:8px}
 .ex .eh{display:flex;align-items:flex-start;gap:8px}
 .ex .eh .tx{flex:1}.ex .eh b{font-size:16px;display:block}.ex .eh small{color:var(--muted);font-size:12.5px}
-.ex 
 /* ضغطة مطوّلة على اسم التمرين + كاميرا الجهاز */
 .exl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;text-decoration:underline dotted color-mix(in srgb,var(--acc) 60%,transparent);text-underline-offset:4px;cursor:pointer}
 .exl.press{opacity:.55}
@@ -182,6 +181,7 @@ html[dir=rtl] .flip svg{transform:scaleX(-1)}
 .info.open>span{display:block!important;-webkit-line-clamp:unset!important}.info.open{opacity:1}
 .cue svg,.sets .h svg{width:15px;height:15px;vertical-align:-3px;margin-inline-end:4px;color:var(--acc)}
 .cue{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.55}
+.meal .mh .mic{width:34px;min-width:34px;padding:0;justify-content:center}.meal .mh .mic svg{width:17px;height:17px}
 .ex .sug{font-size:12.5px;color:var(--green);background:var(--green-soft);border-radius:10px;padding:5px 9px;margin:6px 0;display:inline-block}
 .sets{display:grid;grid-template-columns:28px 1fr 1fr 44px;gap:6px;align-items:center;margin-top:4px}
 .sets .h{font-size:11.5px;color:var(--muted);text-align:center}
@@ -623,9 +623,8 @@ function foodV(){const g=goals(),k=foodDay,list=dayFoods(k),t=sum(list),wtr=wate
  <div class="water"><span class="qi" style="background:#4AA3FF">${I.drop}</span><div class="wv"><b class="num">${vOut(wtr)}</b> <small>/ ${vOut(g.water)} ${vU()} · ${X('سوائل','fluids')}</small><div class="wbtns"><button data-a="water" data-v="150">+${vOut(150)}</button><button data-a="water" data-v="250">+${vOut(250)}</button><button data-a="water" data-v="330">+${vOut(330)}</button><button data-a="water" data-v="500">+${vOut(500)}</button><button data-a="drinkSheet">${X('مشروب…','Drink…')}</button></div></div></div>
  ${(S.water[k]||[]).length?`<div class="meal"><div class="mh"><b>${X('المشروبات','Drinks')}</b><span>${(S.water[k]||[]).length}</span></div>${(S.water[k]||[]).slice().reverse().map(w=>`<div class="fi"><div class="tx">${esc(X(...(DRINKS.find(d=>d[0]===w.kind)||DRINKS[0]).slice(1)))}<small>${new Date(w.t).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div><span class="k num">${vOut(w.ml)} ${vU()}</span><button class="x" data-a="delWater" data-v="${w.id}">${I.x}</button></div>`).join('')}</div>`:''}
  <div class="wide2">${MEALS.map(([m,ar,en])=>{const its=list.filter(f=>f.meal===m);const st=sum(its);if(m==='custom'&&!its.length)return '';
-  return `<div class="meal"><div class="mh"><b>${X(ar,en)}</b><span class="num">${r0(st.kcal)} ${X('سعرة','kcal')}</span><button data-a="addFood" data-v="${m}">${I.plus}${X('أضف','Add')}</button></div>
-  ${its.map(f=>`<div class="fi"><div class="tx">${esc(f.name)}${f.q&&f.q!==1?` ×${f.q}`:''}<small>${esc(f.serving||'')} · ${X('ب','P')} ${r1(f.p*(f.q||1))} · ${X('ك','C')} ${r1(f.c*(f.q||1))} · ${X('د','F')} ${r1(f.f*(f.q||1))}${f.src==='sample'?' · '+X('عينة تقريبية','sample, approx.'):''}${f.demo?' · DEMO':''}</small></div><span class="k num">${r0(f.kcal*(f.q||1))}</span><button class="x" data-a="delFood" data-v="${f.id}">${I.x}</button></div>`).join('')}
-  ${its.length?`<div class="ebtns"><button data-a="saveMeal" data-v="${m}">${I.star}${X('احفظ الوجبة','Save meal')}</button></div>`:`<div class="ebtns"><button data-a="repeatMeal" data-v="${m}">${I.copy}${X('كرّر وجبة أمس','Same as yesterday')}</button></div>`}</div>`}).join('')}
+  return `<div class="meal"><div class="mh"><b>${X(ar,en)}</b><span class="num">${r0(st.kcal)} ${X('سعرة','kcal')}</span>${its.length?`<button class="mic" data-a="saveMeal" data-v="${m}" aria-label="${X('احفظ الوجبة','Save meal')}" title="${X('احفظ الوجبة','Save meal')}">${I.star}</button>`:((S.foods[addDays(k,-1)]||[]).some(f=>f.meal===m)?`<button data-a="repeatMeal" data-v="${m}" aria-label="${X('كرّر وجبة أمس','Same as yesterday')}" style="background:var(--card2);color:var(--ink)">${I.copy}${X('أمس','Yesterday')}</button>`:'')}<button data-a="addFood" data-v="${m}">${I.plus}${X('أضف','Add')}</button></div>
+  ${its.map(f=>`<div class="fi"><div class="tx">${esc(f.name)}${f.q&&f.q!==1?` ×${f.q}`:''}<small>${[esc(f.serving||''),f.p?X('بروتين ','Protein ')+r0(f.p*(f.q||1))+'g':'',f.demo?'DEMO':''].filter(Boolean).join(' · ')}</small></div><span class="k num">${r0(f.kcal*(f.q||1))}</span><button class="x" data-a="delFood" data-v="${f.id}">${I.x}</button></div>`).join('')}</div>`}).join('')}
  <button class="btn ghost sm" data-a="addFood" data-v="custom">${I.plus}${X('وجبة إضافية','Extra meal')}</button></div>
  <div class="sec"><b>${X('ملخص الأسبوع','This week')}</b><span>${X('متوسط الأيام المسجلة','Average of logged days')}</span></div>${weekNut()}
  <div class="info">${I.info}<span>${X('الأرقام تقريبية. سعرات التمرين لا تُضاف إلى هدفك لأن نشاطك محسوب فيه.','Numbers are approximate. FUELFIT does not add exercise calories back to your target, to avoid double counting — your activity level is already in the target.')}</span></div>`}
@@ -639,7 +638,7 @@ function workV(){if(!S.plan)return `<div class="empty"><b>${X('لا توجد خ�
  const p=S.plan,tp=todayPlan(),dows=[X('أحد','Sun'),X('اثنين','Mon'),X('ثلاثاء','Tue'),X('أربعاء','Wed'),X('خميس','Thu'),X('جمعة','Fri'),X('سبت','Sat')];
  return `${S.active?`<button class="btn" data-a="openSession">${I.play}${X('أكمل التمرين الحالي','Continue the current workout')}</button>`:''}
  <div class="gymw"><button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('صوّر الجهاز','What’s this machine?')}</b><small>${X('اسمه وطريقة استخدامه','Snap it and we’ll tell you')}</small></span></button><button class="gymb" data-a="cdOpen">${I.heart}<span><b>${X('سجّل كارديو','Log cardio')}</b><small>${X('من الجهاز أو الساعة','Snap machine or watch')}</small></span></button></div>
- <p class="why keep" style="margin:-2px 4px 8px;display:flex;align-items:center;gap:6px">${I.pic.replace('<svg','<svg style="width:15px;height:15px;color:var(--acc);flex:none"')}${X('اضغط مطولًا على اسم التمرين لرؤية صورته','Long-press an exercise name = see it')}</p>
+ <p class="why keep" style="margin:-2px 4px 8px;display:flex;align-items:center;gap:6px">${I.pic.replace('<svg','<svg style="width:15px;height:15px;color:var(--acc);flex:none"')}${X('اضغط اسم التمرين تشوف صورته','Tap an exercise name to see it')}</p>
  <div class="plan"><div class="sec" style="margin-top:2px"><b>${X(TPL[p.tpl].ar,TPL[p.tpl].en)}</b><button data-a="tplSheet">${X('تغيير القالب','Change template')}</button></div>
  ${p.days.map((d,i)=>`<button class="wday ${tp&&!tp.rest&&tp.i===i?'today':''}" style="width:100%;text-align:start" data-a="dayDetail" data-v="${i}"><span class="d"><b>${dows[p.sched[i]]}</b></span><span class="tx"><b>${dayName(d)}</b><small>${d.ex.map(e=>exName(e.id)).slice(0,3).join('، ')}${d.ex.length>3?'…':''}</small></span>${I.chev.replace('<svg','<svg style="width:18px;height:18px;color:var(--muted)"')}</button>`).join('')}
  <div class="info" style="margin-bottom:2px">${I.info}<span>${X('بقية الأيام راحة. توقف قبل الإجهاد التام بتكرار أو اثنين.','Other days are rest. A starting plan built on your goal and experience — not one “world standard”. Adjust freely, and stop 1–2 reps before failure.')}</span></div></div>
@@ -809,7 +808,7 @@ function mealTab(s,m){const a=s.ai||{};const pk=a.portion||1;
   ${it.length?it.map((x,i)=>`<div class="fi"><div class="tx">${esc(x.name)}<small><bdi dir="ltr">~${r0(x.grams*pk)} g · P ${r0(x.p*pk)} · C ${r0(x.c*pk)} · F ${r0(x.f*pk)}</bdi></small></div><span class="k num">${r0(x.kcal*pk)}</span><button class="x" data-a="mealEdit" data-v="${i}" aria-label="${X('عدّل','Edit')}">${I.note}</button><button class="x" data-a="mealDel" data-v="${i}" aria-label="${X('حذف','Remove')}">${I.x}</button></div>`).join(''):`<div class="empty">${X('لم نجد أكلًا واضحًا. جرّب صورة أقرب أو أدخله يدويًا.','No clear food found — try a closer photo or type it in.')}</div>`}
   ${it.length?`<p class="label" style="margin-top:8px">${X('حجم الحصة','Portion')}</p><div class="chips">${[[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2']].map(p=>`<button class="chip ${pk===p[0]?'on':''}" data-a="mealPortion" data-v="${p[0]}">× ${p[1]}</button>`).join('')}</div>
   <div class="fi" style="margin-top:8px"><div class="tx"><b>${X('المجموع التقريبي','Approx. total')}</b><small><bdi dir="ltr">P ${r0(tot.p)} · C ${r0(tot.c)} · F ${r0(tot.f)}</bdi></small></div><span class="k num">${r0(tot.kcal)} kcal</span></div>
-  <p class="why">${a.note?esc(a.note)+' ':''}${X('تقدير تقريبي؛ الزيوت والصلصات قد تزيد السعرات.','This is a rough estimate from the photo — hidden oil and sauces can add calories.')}</p>
+  <p class="why keep" style="font-size:12px;margin:4px 2px">${X('تقدير تقريبي؛ الزيوت والصلصات قد تزيد السعرات.','Rough estimate — oil and sauces can add calories.')}</p>
   <button class="btn" style="margin-top:6px" data-a="mealAdd">${I.check}${X('أضف لـ ','Add to ')+X(m[1],m[2])}</button>`:''}
   <button class="btn ghost" style="margin-top:8px" data-a="mealPhoto" data-v="cam">${I.cam}${X('صورة أخرى','Another photo')}</button>`}
 function foodSheet(){const s=sheet;const m=MEALS.find(x=>x[0]===s.meal)||MEALS[0];const tabs=[['photo',X('صوّر','Photo')],['manual',X('يدوي','Manual')],['sample',X('قائمة نموذجية','Sample list')],['saved',X('محفوظ','Saved')]];
@@ -851,12 +850,12 @@ function sessionSheet(){const a=S.active;if(!a){sheet=null;return ''}
  return `<h3>${I.dumb.replace('<svg','<svg style="width:22px;height:22px;color:#33C27F"')} ${esc(a.name)} <span class="pill p-man" style="margin-inline-start:auto">${X('إدخال يدوي','manual')}</span></h3>
  <button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('صوّر الجهاز','What’s this machine?')}</b><small>${X('اسمه وطريقة استخدامه','Snap it and we’ll tell you')}</small></span></button>
  <div class="info">${I.flame}<span>${X('الإحماء: ٥ دقائق مشي خفيف ثم ١–٢ مجموعة خفيفة. توقف قبل الإجهاد التام بتكرار أو اثنين.','Warm-up: 5 min easy walk or bike, then 1–2 light sets of the first exercise. Stop 1–2 reps before failure.')}</span></div>
- ${a.ex.map((e,i)=>{const E=EX[e.id];const done=e.sets.filter(s=>s.done).length;const pe=e.plan;return `<div class="ex"><div class="eh"><div class="tx"><b class="exl" data-exl="${e.id}">${esc(exName(e.id))}</b><small>${esc(X(E[2],E[3]))} · ${eqName(E[4])} · ${pe.sets}×${pe.lo}–${pe.hi} ${pe.unit==='reps'?X('تكرار','reps'):pe.unit==='s'?X('ث','s'):X('د','min')}${pe.rest?' · '+X(`راحة ${pe.rest}ث`,`rest ${pe.rest}s`):''}</small></div><span class="pill ${done>=e.sets.length?'p-hk':'p-off'} num">${done}/${e.sets.length}</span></div>
- <div class="cue">${I.bulb}${esc(X(E[8],E[9]))}</div>${e.sug?`<div class="sug">${esc(e.sug)}</div>`:''}
+ ${a.ex.map((e,i)=>{const E=EX[e.id];const done=e.sets.filter(s=>s.done).length;const pe=e.plan;return `<div class="ex"><div class="eh"><div class="tx"><b class="exl" data-exl="${e.id}">${esc(exName(e.id))}</b><small><bdi dir="ltr">${pe.sets}×${pe.lo}–${pe.hi}</bdi> ${pe.unit==='reps'?X('تكرار','reps'):pe.unit==='s'?X('ث','s'):X('د','min')}${pe.rest?' · '+X(`راحة ${pe.rest}ث`,`rest ${pe.rest}s`):''}</small></div><span class="pill ${done>=e.sets.length?'p-hk':'p-off'} num">${done}/${e.sets.length}</span></div>
+ ${e.sug?`<div class="sug">${esc(e.sug)}</div>`:''}
  <div class="sets"><span class="h">#</span><span class="h">${pe.unit==='reps'?wU():''}</span><span class="h">${pe.unit==='reps'?X('تكرارات','reps'):pe.unit==='s'?X('ثوانٍ','seconds'):X('دقائق','minutes')}</span><span class="h">${I.check}</span>
  ${e.sets.map((s,j)=>`<span class="n">${j+1}</span>${pe.unit==='reps'?`<input class="num" inputmode="decimal" data-ss="${i}.${j}.w" value="${s.w===''||s.w==null?'':wOut(s.w)}" placeholder="—">`:'<span></span>'}<input class="num" inputmode="numeric" data-ss="${i}.${j}.r" value="${s.r??''}" placeholder="${pe.hi}"><button class="ck ${s.done?'on':''}" data-a="setDone" data-v="${i}.${j}">${I.check}</button>`).join('')}</div>
- <div class="ebtns"><button data-a="addSet" data-v="${i}">${I.plus}${X('مجموعة','Set')}</button>${(pe.subs||[]).length?`<button data-a="sSwap" data-v="${i}">${I.swap}${X('بديل','Swap')}</button>`:''}</div>
- <input class="input" style="margin-top:6px;height:40px;font-size:14px" data-sn="${i}" placeholder="${X('ملاحظة (اختياري)','Note (optional)')}" value="${esc(e.note||'')}"></div>`}).join('')}
+ <div class="ebtns"><button data-a="addSet" data-v="${i}">${I.plus}${X('مجموعة','Set')}</button>${(pe.subs||[]).length?`<button data-a="sSwap" data-v="${i}">${I.swap}${X('بديل','Swap')}</button>`:''}${e.note||e.noteOpen?'':`<button data-a="sNote" data-v="${i}">${I.note}${X('ملاحظة','Note')}</button>`}</div>
+ ${e.note||e.noteOpen?`<input class="input" style="margin-top:6px;height:40px;font-size:14px" data-sn="${i}" placeholder="${X('ملاحظة','Note')}" value="${esc(e.note||'')}">`:''}</div>`}).join('')}
  <textarea class="input" rows="2" data-snote placeholder="${X('ملاحظات التمرين','Workout notes')}">${esc(a.note||'')}</textarea>
  <div class="row" style="margin-top:10px"><button class="btn" data-a="finishW">${I.check}${X('أنهيت التمرين','Finish workout')}</button><button class="btn red" data-a="cancelW" style="flex:.5">${armed==='cancelW'?X('متأكد؟','Sure?'):X('إلغاء','Discard')}</button></div>`}
 function goalSheet(){const g=goals(),c=calc(S.profile);const f=(k,l,v,u)=>`<div><p class="label">${l}${c?` <small style="font-weight:400">(${X('مقترح','suggested')} ${k==='water'?vOut(c[k]):c[k==='kcal'?'target':k]})</small>`:''}</p><input class="input num" inputmode="decimal" data-g="${k}" value="${k==='water'?vOut(v):v}"></div>`;
@@ -969,6 +968,7 @@ const A={
  setFocus(v){if(!S.profile)return;S.plan=buildPlan(S.profile,S.plan&&S.plan.tpl,v);save();renderSheet();render();toast(X('تغيّر تركيز الخطة، والسعرات كما هي','Plan focus changed — calorie goals unchanged'))},
  startW(i){startW(+i)},
  openSession(){sheet={t:'session'};renderSheet()},
+ sNote(v){readSession();const e=S.active&&S.active.ex[+v];if(!e)return;e.noteOpen=true;const sh=$('.sheet'),y=sh?sh.scrollTop:0;renderSheet();const s2=$('.sheet');if(s2)s2.scrollTop=y;const i=document.querySelector('[data-sn="'+v+'"]');if(i)i.focus({preventScroll:true})},
  setDone(v){readSession();const [i,j]=v.split('.').map(Number);const s=S.active.ex[i].sets[j];s.done=!s.done;if(s.done&&!s.r)s.r=S.active.ex[i].plan.hi;save();const y=$('.sheet').scrollTop;renderSheet();$('.sheet').scrollTop=y},
  addSet(i){readSession();const e=S.active.ex[+i];const l=e.sets[e.sets.length-1]||{};e.sets.push({w:l.w??'',r:'',done:false});save();const y=$('.sheet').scrollTop;renderSheet();$('.sheet').scrollTop=y},
  sSwap(i){readSession();const e=S.active.ex[+i];const subs=e.plan.subs||[];if(!subs.length)return;const nx=subs[0];e.plan=Object.assign({},e.plan,{id:nx,subs:subs.slice(1).concat(e.id)},params(e.plan.pat,nx,pfx()));e.id=nx;e.sug=suggest(e.plan);save();const y=$('.sheet').scrollTop;renderSheet();$('.sheet').scrollTop=y},
@@ -1012,7 +1012,7 @@ function exView(id){const E=EX[id];if(!E)return '';let m=EXIMG[id]||'',sim=false
  <h3>${esc(exName(id))}</h3><p class="mu">${esc(X(E[2],E[3]))} · ${eqName(E[4])}</p>
  <div class="cue">${I.bulb}${esc(X(E[8],E[9]))}</div>
  <div class="row"><a class="btn ghost sm" href="${yt}" target="_blank" rel="noopener">${I.play}${X('فيديو','Video')}</a>${['machine','cable','barbell'].includes(E[4])?`<button class="btn ghost sm" data-a="gymPhoto" data-v="cam">${I.cam}${X('صوّر الجهاز','Snap machine')}</button>`:''}</div>
- <button class="btn" data-a="ovClose">${X('إلغاء','Cancel')}</button>`}
+ <button class="btn" data-a="ovClose">${X('إغلاق','Close')}</button>`}
 function planIds(){const tp=S.plan?todayPlan():null;return tp&&!tp.rest?tp.day.ex.map(e=>e.id):[]}
 async function gymRecognise(img){const lang=S.lang==='en'?'English':'Arabic (simple Kuwaiti/Gulf wording)';
  const list=Object.keys(EX).map(k=>`${k}: ${EX[k][1]} (${EX[k][4]})`).join('\n');
@@ -1058,6 +1058,7 @@ Object.assign(A,{
  ['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,()=>{if(t)stop();if(fired)setTimeout(()=>{fired=false},450)},{passive:true,capture:true}));
  document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-exl]'))e.preventDefault()});
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-exl]');if(!b||!EX[b.dataset.exl])return;e.preventDefault();e.stopPropagation();ov={t:'ex',id:b.dataset.exl};renderOv()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov){ov=null;renderOv()}});
 })();
 
