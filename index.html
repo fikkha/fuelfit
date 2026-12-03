@@ -149,7 +149,29 @@ html[dir=rtl] .flip svg{transform:scaleX(-1)}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:8px}
 .ex .eh{display:flex;align-items:flex-start;gap:8px}
 .ex .eh .tx{flex:1}.ex .eh b{font-size:16px;display:block}.ex .eh small{color:var(--muted);font-size:12.5px}
-.ex .cue{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.55}
+.ex 
+/* ضغطة مطوّلة على اسم التمرين + كاميرا الجهاز */
+.exl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;text-decoration:underline dotted color-mix(in srgb,var(--acc) 60%,transparent);text-underline-offset:4px;cursor:pointer}
+.exl.press{opacity:.55}
+.ov-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px;animation:fi .2s}
+.ov{width:100%;max-width:440px;max-height:92dvh;overflow-y:auto;background:var(--bg);border-radius:22px;padding:12px;animation:sl .22s ease-out}
+.ov h3{margin:8px 2px 2px;font-size:19px}.ov .mu{font-size:13px;color:var(--muted);margin:0 2px}
+.exi{position:relative;width:100%;aspect-ratio:4/3;max-height:34dvh;border-radius:16px;overflow:hidden;background:#fff}
+.exi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.exi img.b{animation:exf 2.2s infinite}
+@keyframes exf{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.exi .no{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--card2);color:var(--muted);font-size:13.5px;text-align:center;padding:12px}
+.exi .no svg{width:44px;height:44px;color:var(--acc)}
+.exi.noimg img{display:none}.exi.noimg .no{display:flex}
+.exi .tagm{position:absolute;bottom:6px;inset-inline-start:6px;background:rgba(0,0,0,.6);color:#fff;font-size:11.5px;border-radius:8px;padding:2px 7px}
+.ov .row{margin-top:8px}.ov .btn{margin-top:8px}.ov .row .btn{margin-top:0}
+.ov ol{margin:6px 0;padding-inline-start:20px;font-size:14px;line-height:1.65}
+.gmatch{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.gmatch button{height:38px;padding:0 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.gmatch button.on{border-color:#33C27F;color:#33C27F}
+.gymb{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 8px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:start}
+.gymb svg{width:22px;height:22px;color:var(--acc);flex:none}.gymb b{font-size:14.5px}.gymb small{display:block;font-size:12px;color:var(--muted)}
+.cue{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.55}
 .ex .sug{font-size:12.5px;color:var(--green);background:var(--green-soft);border-radius:10px;padding:5px 9px;margin:6px 0;display:inline-block}
 .sets{display:grid;grid-template-columns:28px 1fr 1fr 44px;gap:6px;align-items:center;margin-top:4px}
 .sets .h{font-size:11.5px;color:var(--muted);text-align:center}
@@ -333,7 +355,7 @@ html.fkg-on,html.fkg-on body{overflow:hidden}
 .fkg-rem input:focus-visible+.bx{outline:3px solid color-mix(in srgb,var(--fkg-acc,#1E3A8A) 45%,transparent);outline-offset:2px}
 
 #fkg{--fkg-acc:#FF512F}
-</style></head><body><div id="app"></div><div id="sheet"></div><div id="toast" class="toast"></div>
+</style></head><body><div id="app"></div><div id="sheet"></div><div id="ov"></div><div id="toast" class="toast"></div>
 <script>
 const LOGO_SVG='<svg viewBox="0 0 1254 1254"><rect width="1254" height="1254" fill="#0B0B0D"/><g fill="none" stroke="#FF512F" stroke-width="58" stroke-linecap="butt" stroke-linejoin="round"><path class="sc1" d="M378 692 L 285 440 Q 250 345 335 285 Q 627 135 919 285 Q 1004 345 969 440 L 876 692"/><path class="sc2" d="M372 734 L 430 958 Q 458 1036 545 1036 L 712 1036 Q 799 1036 826 958 L 882 734"/></g><g class="ticks" fill="#F5F2ED"><rect x="610" y="270" width="34" height="88" rx="9"/><rect x="612" y="288" width="30" height="58" rx="9" transform="rotate(-22.7 627 620)"/><rect x="612" y="288" width="30" height="58" rx="9" transform="rotate(22.7 627 620)"/><rect x="612" y="288" width="30" height="54" rx="9" transform="rotate(-42.6 627 620)"/><rect x="612" y="288" width="30" height="54" rx="9" transform="rotate(42.6 627 620)"/></g><g class="needle"><path d="M604 478 L 724 381 L 650 516 Z" fill="#F5F2ED" stroke="#F5F2ED" stroke-width="6" stroke-linejoin="round"/><circle cx="628" cy="498" r="36" fill="#F5F2ED"/></g><g class="dumb" fill="#FF512F"><rect class="bar" x="320" y="690" width="190" height="46" rx="4"/><rect class="bar" x="735" y="690" width="199" height="46" rx="4"/><rect class="pl" x="162" y="626" width="58" height="180" rx="26"/><rect class="pl" x="232" y="580" width="76" height="270" rx="36"/><rect class="pr" x="1034" y="626" width="58" height="180" rx="26"/><rect class="pr" x="946" y="580" width="76" height="270" rx="36"/></g><path class="pulse" d="M500 713 L 575 560 L 646 826 L 707 646 L 742 713" fill="none" stroke="#FF512F" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><g class="drop"><path d="M623 845 C 602 884 574 910 574 946 A 49 49 0 0 0 672 946 C 672 910 644 884 623 845 Z" fill="#F5F2ED"/><path d="M600 925 C 592 946 600 966 619 973" fill="none" stroke="#0B0B0D" stroke-width="9" stroke-linecap="round"/></g></svg>';
 // ================= بيانات ثابتة: أطعمة نموذجية + مكتبة تمارين =================
@@ -572,7 +594,7 @@ function homeV(){const g=goals(),k=dkey(),t=sum(dayFoods(k)),wtr=waterOf(k),tp=t
  <div class="qbody" style="flex-direction:column;align-items:stretch;justify-content:center"><div class="big num">${vOut(wtr)} <small>/ ${vOut(g.water)} ${vU()}</small></div>${bar('',wtr,g.water,'#4AA3FF','').replace(/<div class="l">.*?<\/div>/,'')}</div>
  <div class="qact"><button data-a="water" data-v="250">+${vOut(250)} ${vU()}</button><button data-a="water" data-v="500">+${vOut(500)} ${vU()}</button><button data-a="drinkSheet">${I.plus}</button></div></section>
  <section class="qc" style="--h:#33C27F"><button class="qh" data-a="tab" data-v="work"><span class="qi">${I.dumb}</span><span class="tt"><b>${X('تمرين اليوم','Today’s workout')}</b><small>${!S.plan?X('سوّ ملفك عشان نطلع لك خطة','Set up your profile to get a plan'):act?X('عندك تمرين شغال','You have a workout in progress'):tp.rest?X('يوم راحة — مشي خفيف إذا تبي','Rest day — an easy walk if you like'):`${dayName(tp.day)} · ${tp.day.ex.length} ${X('تمارين','exercises')}`}</small></span><span class="more">${X('الخطة','Plan')}${I.chev}</span></button>
- <div class="qbody" style="flex-direction:column;align-items:stretch;justify-content:center;gap:4px">${S.plan&&!tp.rest&&!act?tp.day.ex.slice(0,3).map(e=>`<div class="wx" style="font-size:13.5px;color:var(--muted)">• ${esc(exName(e.id))} — ${e.sets}×${e.lo}–${e.hi}${e.unit==='reps'?'':e.unit==='s'?X(' ث',' s'):X(' د',' min')}</div>`).join(''):`<div style="font-size:13.5px;color:var(--muted)">${S.sessions.length?X(`خلصت ${weekWorkouts()} تمارين هالأسبوع`,`${weekWorkouts()} workouts done this week`):X('أول تمرين بيبين هني','Your first workout will show here')}</div>`}</div>
+ <div class="qbody" style="flex-direction:column;align-items:stretch;justify-content:center;gap:4px">${S.plan&&!tp.rest&&!act?tp.day.ex.slice(0,3).map(e=>`<div class="wx" style="font-size:13.5px;color:var(--muted)">• <span class="exl" data-exl="${e.id}">${esc(exName(e.id))}</span> — ${e.sets}×${e.lo}–${e.hi}${e.unit==='reps'?'':e.unit==='s'?X(' ث',' s'):X(' د',' min')}</div>`).join(''):`<div style="font-size:13.5px;color:var(--muted)">${S.sessions.length?X(`خلصت ${weekWorkouts()} تمارين هالأسبوع`,`${weekWorkouts()} workouts done this week`):X('أول تمرين بيبين هني','Your first workout will show here')}</div>`}</div>
  <div class="qact">${act?`<button class="p" data-a="openSession">${I.play}${X('كمّل التمرين','Continue')}</button>`:S.plan&&!tp.rest?`<button class="p" data-a="startW" data-v="${tp.i}">${I.play}${X('ابدأ التمرين','Start workout')}</button>`:!S.plan?`<button class="p" data-a="editProfile">${X('سوّ ملفك','Set up profile')}</button>`:`<button data-a="tab" data-v="work">${X('شوف الخطة','See plan')}</button>`}</div></section>
  <section class="qc" style="--h:#A78BFA"><button class="qh" data-a="tab" data-v="prog"><span class="qi">${I.scale}</span><span class="tt"><b>${X('وزني','My weight')}</b><small>${a7?X(`متوسط ٧ أيام: ${wOut(a7)} ${wU()}`,`7-day average: ${wOut(a7)} ${wU()}`):X('سجّل وزنك عشان نطلع الاتجاه','Log your weight to see the trend')}</small></span><span class="more">${X('تقدمي','Progress')}${I.chev}</span></button>
  <div class="qbody" style="flex-direction:column;align-items:stretch;justify-content:center"><div class="big num">${lw?wOut(lw.kg):'—'} <small>${wU()}${lw?' · '+fmtD(lw.d):''}</small></div>${spark(wl)}</div>
@@ -604,6 +626,7 @@ function weekNut(){const days=[];for(let i=6;i>=0;i--){const k=addDays(dkey(),-i
 function workV(){if(!S.plan)return `<div class="empty"><b>${X('ما عندك خطة للحين','No plan yet')}</b>${X('سوّ ملفك (الهدف، الأيام، الأدوات) ونطلع لك خطة تقدر تعدّلها.','Set up your profile (goal, days, equipment) and we’ll build an editable plan.')}</div><button class="btn" data-a="editProfile">${X('سوّ ملفك','Set up profile')}</button>`;
  const p=S.plan,tp=todayPlan(),dows=[X('أحد','Sun'),X('اثنين','Mon'),X('ثلاثاء','Tue'),X('أربعاء','Wed'),X('خميس','Thu'),X('جمعة','Fri'),X('سبت','Sat')];
  return `${S.active?`<button class="btn" data-a="openSession">${I.play}${X('كمّل التمرين الشغال','Continue the current workout')}</button>`:''}
+ <button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('شنو هالجهاز؟ صوّره','What’s this machine? Snap it')}</b><small>${X('واضغط مطوّل على اسم أي تمرين تطلع لك صورته','Long-press any exercise name to see how it’s done')}</small></span></button>
  <div class="plan"><div class="sec" style="margin-top:2px"><b>${X(TPL[p.tpl].ar,TPL[p.tpl].en)}</b><button data-a="tplSheet">${X('غيّر القالب','Change template')}</button></div>
  ${p.days.map((d,i)=>`<button class="wday ${tp&&!tp.rest&&tp.i===i?'today':''}" style="width:100%;text-align:start" data-a="dayDetail" data-v="${i}"><span class="d"><b>${dows[p.sched[i]]}</b></span><span class="tx"><b>${dayName(d)}</b><small>${d.ex.map(e=>exName(e.id)).slice(0,3).join('، ')}${d.ex.length>3?'…':''}</small></span>${I.chev.replace('<svg','<svg style="width:18px;height:18px;color:var(--muted)"')}</button>`).join('')}
  <div class="info" style="margin-bottom:2px">${I.info}<span>${X('الأيام الباقية راحة. خطة مبدئية مبنية على هدفك وخبرتك — مو «نظام عالمي واحد». عدّلها على راحتك، ووقف قبل الفشل العضلي بعدة أو عدتين.','Other days are rest. A starting plan built on your goal and experience — not one “world standard”. Adjust freely, and stop 1–2 reps before failure.')}</span></div></div>
@@ -738,7 +761,7 @@ function srList(q){SR=[];const out=[];const grp=(h,rows)=>{if(!rows.length)retur
  grp(X('أكلك المسجّل','Your log'),mine);
  grp(X('أقسام التطبيق','App sections'),SRCH.map(x=>({t:X(x[0],x[1]),a:x[3],v:x[4],ic:x[5],s:srScore(q,X(x[0],x[1]),x[0]+' '+x[1]+' '+x[2])})).filter(r=>r.s));
  grp(X('قائمة الأكل النموذجية','Sample foods'),SAMPLE.map(f=>({t:X(f[1],f[2]),sub:`${X(f[3],f[4])} · ${f[5]} kcal`,a:'srSample',v:f[0],ic:'food',s:srScore(q,X(f[1],f[2]),f[1]+' '+f[2])})).filter(r=>r.s));
- grp(X('التمارين','Exercises'),Object.keys(EX).map(k=>{const e=EX[k];return {t:X(e[0],e[1]),sub:X(e[2],e[3]),a:'tab',v:'work',ic:'dumb',s:srScore(q,X(e[0],e[1]),e[0]+' '+e[1]+' '+e[2]+' '+e[3])}}).filter(r=>r.s));
+ grp(X('التمارين','Exercises'),Object.keys(EX).map(k=>{const e=EX[k];return {t:X(e[0],e[1]),sub:X(e[2],e[3]),a:'exView',v:k,ic:'dumb',s:srScore(q,X(e[0],e[1]),e[0]+' '+e[1]+' '+e[2]+' '+e[3])}}).filter(r=>r.s));
  return out.length?out.join(''):`<div class="empty"><b>${X('ما لقينا شي لـ «','Nothing found for “')}${esc(q)}${X('»','”')}</b>${X('جرّب كلمة ثانية، مثلًا: «دجاج»، «ماي»، «وزن».','Try another word, e.g. “chicken”, “water”, “weight”.')}</div>`}
 function searchSheet(){return `<h3>${I.search.replace('<svg','<svg style="width:22px;height:22px;color:var(--acc)"')} ${X('دوّر في FUELFIT','Search FUELFIT')}</h3>
  <input class="input" id="srQ" type="search" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="${X('دوّر في FUELFIT…','Search FUELFIT…')}" value="${esc(sheet.q||'')}">
@@ -800,7 +823,7 @@ function drinkSheet(){const s=sheet;return `<h3>${I.drop.replace('<svg','<svg st
  <p class="why">${X('المشروبات تنحسب سوائل. إذا فيها سعرات (عصير، حليب، سكر) سجّلها بعد في الأكل.','Drinks count as fluids. If they have calories (juice, milk, sugar), log them in food too.')}</p>
  <button class="btn" style="margin-top:10px" data-a="saveDrink">${I.check}${X('أضف','Add')}</button>`}
 function daySheet(){const d=S.plan.days[sheet.i];return `<h3>${I.dumb.replace('<svg','<svg style="width:22px;height:22px;color:#33C27F"')} ${dayName(d)}</h3>
- ${d.ex.map((e,j)=>`<div class="ex"><div class="eh"><div class="tx"><b>${esc(exName(e.id))}</b><small>${esc(X(EX[e.id][2],EX[e.id][3]))} · ${eqName(EX[e.id][4])}</small></div></div>
+ ${d.ex.map((e,j)=>`<div class="ex"><div class="eh"><div class="tx"><b class="exl" data-exl="${e.id}">${esc(exName(e.id))}</b><small>${esc(X(EX[e.id][2],EX[e.id][3]))} · ${eqName(EX[e.id][4])}</small></div></div>
  <div class="ebtns" style="flex-wrap:wrap"><span class="stp"><button data-a="pSets" data-v="${j}" data-d="-1">−</button><span class="num">${e.sets} ${X('مج','sets')}</span><button data-a="pSets" data-v="${j}" data-d="1">+</button></span><span class="stp"><span class="num">${e.lo}–${e.hi} ${e.unit==='reps'?X('عدة','reps'):e.unit==='s'?X('ث','s'):X('د','min')}</span></span><span class="stp"><span class="num">${e.rest?X(`راحة ${e.rest}ث`,`rest ${e.rest}s`):''}</span></span>
  ${e.subs&&e.subs.length?`<button data-a="pSwap" data-v="${j}">${I.swap}${X('بديل','Swap')}</button>`:''}</div></div>`).join('')}
  <button class="btn" data-a="startW" data-v="${sheet.i}">${I.play}${X('ابدأ هذا التمرين','Start this workout')}</button>`}
@@ -810,8 +833,9 @@ function tplSheet(){const p=S.profile||{};return `<h3>${X('اختار القال
  <p class="label">${X('التركيز','Focus')}</p>${seg('setFocus',[['hyp',X('تضخيم (عدات أكثر)','Hypertrophy (more reps)')],['str',X('قوة (أوزان أثقل)','Strength (heavier)')]],(S.plan&&S.plan.focus)||(p.goal==='strength'?'str':'hyp'))}`}
 function sessionSheet(){const a=S.active;if(!a){sheet=null;return ''}
  return `<h3>${I.dumb.replace('<svg','<svg style="width:22px;height:22px;color:#33C27F"')} ${esc(a.name)} <span class="pill p-man" style="margin-inline-start:auto">${X('إدخال يدوي','manual')}</span></h3>
+ <button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('شنو هالجهاز؟ صوّره','What’s this machine? Snap it')}</b><small>${X('واضغط مطوّل على اسم أي تمرين تطلع لك صورته','Long-press any exercise name to see how it’s done')}</small></span></button>
  <div class="info">${I.flame}<span>${X('الإحماء: ٥ دقايق مشي أو دراجة خفيفة، بعدين ١–٢ مجموعة خفيفة من أول تمرين. وقف قبل الفشل العضلي بعدة أو عدتين.','Warm-up: 5 min easy walk or bike, then 1–2 light sets of the first exercise. Stop 1–2 reps before failure.')}</span></div>
- ${a.ex.map((e,i)=>{const E=EX[e.id];const done=e.sets.filter(s=>s.done).length;const pe=e.plan;return `<div class="ex"><div class="eh"><div class="tx"><b>${esc(exName(e.id))}</b><small>${esc(X(E[2],E[3]))} · ${eqName(E[4])} · ${pe.sets}×${pe.lo}–${pe.hi} ${pe.unit==='reps'?X('عدة','reps'):pe.unit==='s'?X('ث','s'):X('د','min')}${pe.rest?' · '+X(`راحة ${pe.rest}ث`,`rest ${pe.rest}s`):''}</small></div><span class="pill ${done>=e.sets.length?'p-hk':'p-off'} num">${done}/${e.sets.length}</span></div>
+ ${a.ex.map((e,i)=>{const E=EX[e.id];const done=e.sets.filter(s=>s.done).length;const pe=e.plan;return `<div class="ex"><div class="eh"><div class="tx"><b class="exl" data-exl="${e.id}">${esc(exName(e.id))}</b><small>${esc(X(E[2],E[3]))} · ${eqName(E[4])} · ${pe.sets}×${pe.lo}–${pe.hi} ${pe.unit==='reps'?X('عدة','reps'):pe.unit==='s'?X('ث','s'):X('د','min')}${pe.rest?' · '+X(`راحة ${pe.rest}ث`,`rest ${pe.rest}s`):''}</small></div><span class="pill ${done>=e.sets.length?'p-hk':'p-off'} num">${done}/${e.sets.length}</span></div>
  <div class="cue">💡 ${esc(X(E[8],E[9]))}</div>${e.sug?`<div class="sug">${esc(e.sug)}</div>`:''}
  <div class="sets"><span class="h">#</span><span class="h">${pe.unit==='reps'?wU():''}</span><span class="h">${pe.unit==='reps'?X('عدات','reps'):pe.unit==='s'?X('ثواني','seconds'):X('دقايق','minutes')}</span><span class="h">✓</span>
  ${e.sets.map((s,j)=>`<span class="n">${j+1}</span>${pe.unit==='reps'?`<input class="num" inputmode="decimal" data-ss="${i}.${j}.w" value="${s.w===''||s.w==null?'':wOut(s.w)}" placeholder="—">`:'<span></span>'}<input class="num" inputmode="numeric" data-ss="${i}.${j}.r" value="${s.r??''}" placeholder="${pe.hi}"><button class="ck ${s.done?'on':''}" data-a="setDone" data-v="${i}.${j}">${I.check}</button>`).join('')}</div>
@@ -959,6 +983,67 @@ const A={
  impData(){const i=$('#impFile');if(i){i.value='';i.click()}},
  noop(){}
 };
+
+// ===== صورة توضيحية للتمرين (ضغطة مطوّلة) + التعرّف على جهاز النادي من صورة =====
+// الصور: free-exercise-db (Public Domain / Unlicense) — صورتين لكل تمرين تتبدّل = حركة
+const EXIMG={bsquat:'Barbell_Squat',gsquat:'Goblet_Squat',lpress:'Leg_Press',bwsquat:'Bodyweight_Squat',boxsquat:'Chair_Squat',rdl:'Romanian_Deadlift',dbrdl:'Stiff-Legged_Dumbbell_Deadlift',bridge:'Butt_Lift_Bridge',hipthrust:'Barbell_Hip_Thrust',lunge:'Dumbbell_Lunges',splitsq:'Split_Squats',stepup:'Dumbbell_Step_Ups',legext:'Leg_Extensions',legcurl:'Lying_Leg_Curls',calf:'Standing_Calf_Raises',bench:'Barbell_Bench_Press_-_Medium_Grip',dbbench:'Dumbbell_Bench_Press',incdb:'Incline_Dumbbell_Press',pushup:'Pushups',ohp:'Standing_Military_Press',dbohp:'Dumbbell_Shoulder_Press',lat:'Side_Lateral_Raise',pulldown:'Wide-Grip_Lat_Pulldown',pullup:'Pullups',bandpd:'~Wide-Grip_Lat_Pulldown',cablerow:'Seated_Cable_Rows',dbrow:'One-Arm_Dumbbell_Row',bbrow:'Bent_Over_Barbell_Row',bandrow:'~Seated_Cable_Rows',facepull:'Face_Pull',apart:'Band_Pull_Apart',curl:'Dumbbell_Bicep_Curl',hammer:'Hammer_Curls',pushdown:'Triceps_Pushdown',ohtri:'Standing_Dumbbell_Triceps_Extension',dips:'Bench_Dips',plank:'Plank',deadbug:'Dead_Bug',walk:'Walking_Treadmill'};
+const EXCDN='https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/',EXRAW='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+let ov=null;
+function exImgErr(im){if(im.src.indexOf(EXCDN)===0){im.src=EXRAW+im.src.slice(EXCDN.length);return}const b=im.closest('.exi');if(b)b.classList.add('noimg')}
+function exView(id){const E=EX[id];if(!E)return '';let m=EXIMG[id]||'',sim=false;if(m[0]==='~'){sim=true;m=m.slice(1)}
+ const yt='https://www.youtube.com/results?search_query='+encodeURIComponent(E[1]+' exercise how to');
+ return `<div class="exi${m?'':' noimg'}">${m?`<img src="${EXCDN+m}/0.jpg" alt="" onerror="exImgErr(this)"><img class="b" src="${EXCDN+m}/1.jpg" alt="" onerror="exImgErr(this)">${sim?`<span class="tagm">${X('حركة مشابهة','Similar movement')}</span>`:''}`:''}<div class="no">${I.dumb}<span>${X('ما عندنا صورة لهالتمرين — شوف الفيديو تحت','No picture for this one yet — watch the video below')}</span></div></div>
+ <h3>${esc(exName(id))}</h3><p class="mu">${esc(X(E[2],E[3]))} · ${eqName(E[4])}</p>
+ <div class="cue">💡 ${esc(X(E[8],E[9]))}</div>
+ <div class="row"><a class="btn ghost sm" href="${yt}" target="_blank" rel="noopener">${I.play}${X('فيديو','Video')}</a>${['machine','cable','barbell'].includes(E[4])?`<button class="btn ghost sm" data-a="gymPhoto" data-v="cam">${I.cam}${X('صوّر الجهاز','Snap machine')}</button>`:''}</div>
+ <button class="btn" data-a="ovClose">${X('إلغاء','Cancel')}</button>`}
+function planIds(){const tp=S.plan?todayPlan():null;return tp&&!tp.rest?tp.day.ex.map(e=>e.id):[]}
+async function gymRecognise(img){const lang=S.lang==='en'?'English':'Arabic (simple Kuwaiti/Gulf wording)';
+ const list=Object.keys(EX).map(k=>`${k}: ${EX[k][1]} (${EX[k][4]})`).join('\n');
+ const prompt=`You are a friendly gym coach helping a beginner. Identify the gym machine or piece of equipment in this photo (e.g. leg press, lat pulldown, cable station, smith machine, chest press, pec deck, leg extension, leg curl, seated row, hip abductor, treadmill, dumbbells, barbell rack, bench). Return ONLY JSON: {"name": machine name in ${lang}, "en": English name, "what": one short sentence in ${lang} saying what it trains, "muscles": main muscles in ${lang}, "steps": [3 or 4 very short steps in ${lang} on how to set up and use it], "tip": one short safety tip in ${lang}, "match": [ids from the list below of exercises done on this machine or equipment; [] if none], "confidence": "high" or "medium" or "low"}. If there is no gym equipment in the photo return {"name": null}.\nExercise list:\n${list}`;
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ try{const r=await fetch(MEALW+'/vision',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image:img})});let j=await r.json().catch(()=>null);
+  if(j&&typeof j.text==='string'){try{j=JSON.parse(j.text.replace(/^[^{]*/,'').replace(/[^}]*$/,''))}catch(e){}}
+  if(!r.ok||!j||j.error)throw new Error('ai');return j}finally{clearTimeout(tm)}}
+function gymView(){const g=ov;const pic=`<img src="${g.img}" alt="" style="width:100%;max-height:200px;object-fit:cover;border-radius:14px;display:block">`;
+ if(g.busy)return `${pic}<div class="info">${I.spark}<span>${X('قاعد أتعرّف على الجهاز…','Identifying the machine…')}</span></div><button class="btn ghost" data-a="ovClose">${X('إلغاء','Cancel')}</button>`;
+ if(g.err)return `${pic}<div class="info">${I.alert}<span>${esc(g.err)}</span></div><div class="row"><button class="btn" data-a="gymPhoto" data-v="cam">${I.cam}${X('صوّر مرة ثانية','Try again')}</button><button class="btn ghost" data-a="ovClose">${X('إلغاء','Cancel')}</button></div>`;
+ const r=g.res,mine=planIds();const conf={high:X('ثقة عالية','high confidence'),medium:X('ثقة متوسطة','medium confidence'),low:X('ثقة قليلة — تأكد من المدرب','low confidence — check with a coach')}[r.confidence]||'';
+ const m=(r.match||[]).filter(k=>EX[k]);m.sort((a,b)=>mine.includes(b)-mine.includes(a));
+ return `${pic}<h3>${esc(r.name)}</h3><p class="mu">${r.en&&S.lang!=='en'?`<bdi dir="ltr">${esc(r.en)}</bdi> · `:''}${conf}</p>
+ ${r.what?`<div class="cue">🎯 ${esc(r.what)}${r.muscles?' — '+esc(r.muscles):''}</div>`:''}
+ ${r.steps&&r.steps.length?`<ol>${r.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${r.tip?`<div class="cue">⚠️ ${esc(r.tip)}</div>`:''}
+ ${m.length?`<p class="label" style="margin-top:6px">${X('تمارين تسويها على هالجهاز','Exercises on this machine')}</p><div class="gmatch">${m.map(k=>`<button class="${mine.includes(k)?'on':''}" data-a="exView" data-v="${k}">${mine.includes(k)?'✓ ':''}${esc(exName(k))}</button>`).join('')}</div>${m.some(k=>mine.includes(k))?`<p class="why">${X('الأخضر = موجود بتمرين اليوم','Green = in today’s workout')}</p>`:''}`:''}
+ <p class="why">${X('تعرّف تقريبي بالذكاء الاصطناعي — إذا مو متأكد اسأل مدرب النادي.','Approximate AI identification — if unsure, ask a gym coach.')}</p>
+ <div class="row"><button class="btn ghost" data-a="gymPhoto" data-v="cam">${I.cam}${X('صوّر غيره','Another')}</button><button class="btn" data-a="ovClose">${X('إلغاء','Cancel')}</button></div>`}
+function renderOv(){const el=$('#ov');if(!el)return;if(!ov){el.innerHTML='';return}
+ const c=ov.t==='ex'?exView(ov.id):gymView();el.innerHTML=c?`<div class="ov-bg" data-a="ovBg"><div class="ov" role="dialog">${c}</div></div>`:''}
+Object.assign(A,{
+ ovClose(){ov=null;renderOv()},
+ ovBg(_,e){if(e.target.classList.contains('ov-bg')){ov=null;renderOv()}},
+ exView(v){if(!EX[v])return;ov={t:'ex',id:v};renderOv()},
+ gymPhoto(v){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(v==='cam')inp.setAttribute('capture','environment');inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f)return;let img;try{img=await mealShrink(f)}catch(e){return toast(X('ما قدرنا نفتح الصورة','Couldn’t open the photo'))}
+   const me={t:'gym',img,busy:true};ov=me;renderOv();
+   try{const j=await gymRecognise(img);if(ov!==me)return;
+    if(!j||!j.name){me.busy=false;me.err=X('ما لقيت جهاز رياضي واضح بالصورة. قرّب على الجهاز وصوّره كامل.','No clear gym equipment found. Get closer and capture the whole machine.')}
+    else{const t=(x,n)=>String(x||'').slice(0,n);me.busy=false;me.res={name:t(j.name,60),en:t(j.en,60),what:t(j.what,200),muscles:t(j.muscles,100),tip:t(j.tip,200),confidence:j.confidence,steps:(Array.isArray(j.steps)?j.steps:[]).slice(0,5).map(x=>t(x,160)),match:(Array.isArray(j.match)?j.match:[]).map(String).slice(0,8)}}}
+   catch(e){if(ov!==me)return;me.busy=false;me.err=navigator.onLine===false?X('ما في إنترنت — جرّب بعدين.','You’re offline — try again later.'):X('ما قدرنا نحلل الصورة الحين. جرّب مرة ثانية.','Couldn’t analyse the photo right now. Please try again.')}
+   renderOv()};
+  inp.click()}
+});
+// ضغطة مطوّلة (نص ثانية) على اسم التمرين → تطلع الصورة، وتسكّرها بـ «إلغاء» (ما يحتاج تظل ضاغط)
+(function(){let t=null,el=null,x0=0,y0=0,fired=false;
+ const stop=()=>{clearTimeout(t);t=null;if(el)el.classList.remove('press');el=null};
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-exl]');if(!b)return;stop();fired=false;el=b;x0=e.clientX;y0=e.clientY;b.classList.add('press');
+  t=setTimeout(()=>{const id=el&&el.dataset.exl;stop();if(!id||!EX[id])return;fired=true;if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}ov={t:'ex',id};renderOv()},480)},{passive:true});
+ document.addEventListener('pointermove',e=>{if(t&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10))stop()},{passive:true});
+ ['pointerup','pointercancel','scroll'].forEach(n=>document.addEventListener(n,()=>{if(t)stop();if(fired)setTimeout(()=>{fired=false},450)},{passive:true,capture:true}));
+ document.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-exl]'))e.preventDefault()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov){ov=null;renderOv()}});
+})();
 function readSession(){const a=S.active;if(!a)return;document.querySelectorAll('[data-ss]').forEach(i=>{const [x,y,f]=i.dataset.ss.split('.');const v=i.value.trim(),n=num(v);a.ex[+x].sets[+y][f]=v===''||n==null?'':f==='w'?Math.round(wIn(n)*1000)/1000:n});document.querySelectorAll('[data-sn]').forEach(i=>a.ex[+i.dataset.sn].note=i.value);const n=$('[data-snote]');if(n)a.note=n.value;save()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(A[a]){rollDay();if(a!=='closeBg'&&b.tagName!=='INPUT')e.preventDefault();A[a](b.dataset.v,e)}});
 document.addEventListener('input',e=>{if(e.target.id==='fSearch'){sheet.q=e.target.value;$('#fList').innerHTML=sampleList(sheet.q)}});
