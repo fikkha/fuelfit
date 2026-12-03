@@ -254,7 +254,7 @@ html[dir=ltr] .flip svg{transform:scaleX(-1)}html[dir=rtl] .flip svg{transform:n
  .quad .topband .logo{width:44px!important;height:44px!important}
  .topband .nm b{font-size:clamp(22px,6.6vw,30px)!important}
  .topband .nm span{font-size:11.5px}
- .hk{bottom:3px;font-size:10px}
+ .hk{bottom:3px;font-size:10px}.topband{padding-bottom:20px!important}.topband .hb{width:36px;height:36px;flex:none}
  .quad .qc{min-height:0;flex:none;padding:9px 9px;border-radius:20px}
  .quad .qh{margin-bottom:4px;gap:7px}
  .quad .qi{width:30px;height:30px;border-radius:10px}.quad .qi svg{width:17px;height:17px}
@@ -554,7 +554,7 @@ function introV(){const sq=(ic,l,c)=>`<div class="ms"><span class="ic" style="ba
 const TABS=[['food',I.food,['أكلي','Food']],['work',I.dumb,['تمريني','Workout']],['home',I.home,['اليوم','Today']],['prog',I.chart,['تقدمي','Progress']],['me',I.user,['حسابي','Account']]];
 function shell(){let t='',b;
  if(tab==='home')b=homeV();else if(tab==='food'){t=X('أكلي وشربي','Food & water');b=foodV()}else if(tab==='work'){t=X('تمريني','Workout');b=workV()}else if(tab==='prog'){t=X('تقدمي','Progress');b=progV()}else{t=X('حسابي','Account');b=meV()}
- return `${tab==='home'?'':`<header class="head">${LOGO(34)}<div class="t">${t}</div></header>`}<main class="${tab==='home'?'mhome':''}">${b}</main>
+ return `${tab==='home'?'':`<header class="head">${LOGO(34)}<div class="t">${t}</div><button class="hb" data-a="srOpen" aria-label="${X('بحث','Search')}">${I.search}</button></header>`}<main class="${tab==='home'?'mhome':''}">${b}</main>
  <nav class="tabs">${TABS.map(x=>x[0]==='home'?`<button class="hm ${tab==='home'?'on':''}" data-a="tab" data-v="home"><span class="c">${x[1]}</span><span>${X(x[2][0],x[2][1])}</span></button>`:`<button class="${tab===x[0]?'on':''}" data-a="tab" data-v="${x[0]}">${x[1]}<span>${X(x[2][0],x[2][1])}</span></button>`).join('')}</nav>`}
 const ring=(v,max,c,label,sub)=>{const R=42,C=2*Math.PI*R,pc=Math.max(0,Math.min(1,max?v/max:0));return `<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}"/></svg><div class="v"><b class="num">${label}</b><small>${sub}</small></div></div>`};
 const bar=(l,v,max,c,u='g')=>`<div class="bar" style="--c:${c}"><div class="l"><span>${l}</span><b class="num">${r0(v)} / ${r0(max)}${u}</b></div><div class="tr"><i style="width:${Math.min(100,max?v/max*100:0)}%"></i></div></div>`;
@@ -564,7 +564,7 @@ function homeV(){const g=goals(),k=dkey(),t=sum(dayFoods(k)),wtr=waterOf(k),tp=t
  const rem=g.kcal-t.kcal;const d=new Date();const wl=sortedW().slice(-14);const a7=avgW(addDays(k,-6),k);
  const act=S.active;
  return `<div class="quad${an}">
- <div class="topband">${LOGO(62)}<div class="nm"><b class="wm3d">FUELFIT</b><span>${d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</span></div><button class="hb" data-a="tab" data-v="me" aria-label="${X('الإعدادات','Settings')}">${I.gear}</button><span class="hk">${hkLabel()}</span></div>
+ <div class="topband">${LOGO(62)}<div class="nm"><b class="wm3d">FUELFIT</b><span>${d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</span></div><button class="hb" data-a="srOpen" aria-label="${X('بحث','Search')}">${I.search}</button><button class="hb" data-a="tab" data-v="me" aria-label="${X('الإعدادات','Settings')}">${I.gear}</button><span class="hk">${hkLabel()}</span></div>
  <section class="qc qcal" style="--h:#FF512F"><button class="qh" data-a="tab" data-v="food"><span class="qi">${I.flame}</span><span class="tt"><b>${X('سعرات اليوم','Today’s calories')}</b><small>${rem>=0?X(`باقي لك ${r0(rem)} سعرة`,`${r0(rem)} kcal remaining`):X(`زدت ${r0(-rem)} سعرة عن هدفك`,`${r0(-rem)} kcal over your target`)}</small></span><span class="more">${X('أكلي','Food')}${I.chev}</span></button>
  <div class="qbody">${ring(t.kcal,g.kcal,'#FF512F',r0(t.kcal),X(`من ${g.kcal}`,`of ${g.kcal}`))}<div class="bars">${bar(X('بروتين','Protein'),t.p,g.p,'#FF512F')}${bar(X('كارب','Carbs'),t.c,g.c,'#F5B23D')}${bar(X('دهون','Fat'),t.f,g.f,'#4AA3FF')}${bar(X('ألياف','Fiber'),t.fib,g.fib,'#33C27F')}</div></div>
  <div class="qact"><button class="p" data-a="addFood" data-v="${autoMeal()}">${I.plus}${X('أضف أكل','Add food')}</button></div></section>
@@ -709,12 +709,74 @@ function obRead(){document.querySelectorAll('[data-ob]').forEach(i=>{const k=i.d
  document.querySelectorAll('[data-obt]').forEach(i=>ob.d[i.dataset.obt]=i.value.trim());document.querySelectorAll('[data-obc]').forEach(i=>ob.d[i.dataset.obc]=i.checked)}
 
 // ================= sheets =================
-function renderSheet(){const el=$('#sheet');if(!sheet){el.innerHTML='';return}let c='';
+// ===== البحث في التطبيق: أكلك المسجّل، وجباتك المحفوظة، أقسام التطبيق، التمارين، وقائمة الأكل النموذجية =====
+I.search=sv('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>');
+const srN=s=>norm(String(s||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+const SRCH=[['أضف أكل','Add food','اضف اكل وجبه فطور غدا عشا سناك سعرات add log food meal breakfast lunch dinner snack calories','addFood','','plus'],
+ ['صوّر وجبتك (ذكاء اصطناعي)','Photo of your meal (AI)','صور تصوير كاميرا صوره تعرف ذكاء اصطناعي photo camera picture ai recognise scan','addFood','','cam'],
+ ['أكلي وشربي','Food & water','اكلي اكل شرب ماي مويه سوائل يوم food water drinks day log','tab','food','food'],
+ ['أضف مشروب','Add a drink','مشروب ماي مويه عصير حليب قهوه شاي drink water juice milk coffee tea','drinkSheet','','drop'],
+ ['سجّل وزنك','Log weight','وزن وزني ميزان كيلو weight scale kg lb','weightSheet','','scale'],
+ ['تمريني','Workout','تمرين تمارين جيم نادي خطه تدريب workout gym training plan exercises','tab','work','dumb'],
+ ['تقدمي','Progress','تقدم رسم بياني وزن معدل progress chart trend weight average','tab','prog','chart'],
+ ['أهدافي اليومية','Daily goals','اهداف هدف سعرات بروتين كارب دهون الياف goals calories protein carbs fat fiber macros','goalSheet','','target'],
+ ['ملفي (العمر، الوزن، الطول، الهدف)','My profile (age, weight, height, goal)','ملف عمر طول هدف نشاط تنحيف تضخيم profile age height goal activity cut bulk','editProfile','','user'],
+ ['كيف حسبنا احتياجك؟','How we estimated your needs','حساب احتياج معادله tdee bmr ميفلين estimate formula','estSheet','','info'],
+ ['Apple Health / Watch','Apple Health / Watch','صحه ساعه ابل هيلث خطوات health watch steps sync','hkSheet','','heart'],
+ ['تذكير الماي','Water reminders','تذكير ماي مويه تنبيه منبه reminder water alarm','tab','me','bell'],
+ ['الخصوصية والتنبيه الصحي','Privacy & health notice','خصوصيه بيانات تنبيه صحي privacy data health notice','privacy','','shield'],
+ ['تصدير بياناتي','Export my data','تصدير نسخه احتياطيه حفظ export backup','expData','','copy'],
+ ['استيراد بيانات','Import data','استيراد استرجاع import restore','impData','','copy'],
+ ['الإعدادات (اللغة، الوضع، الوحدات)','Settings (language, theme, units)','اعدادات لغه انجليزي عربي وضع ليلي داكن وحدات باوند settings language theme dark units pounds','tab','me','gear'],
+ ['عرض الانترو من جديد','Replay the intro','انترو مقدمه intro replay','replay','','play']];
+let SR=[];
+function srScore(q,title,more){const w=srN(q).split(/\s+/).filter(Boolean);if(!w.length)return 0;const t=srN(title),all=t+' '+srN(more);if(!w.every(x=>all.includes(x)))return 0;return t.startsWith(w[0])?3:t.includes(w[0])?2:1}
+function srList(q){SR=[];const out=[];const grp=(h,rows)=>{if(!rows.length)return;const sh=rows.sort((a,b)=>b.s-a.s).slice(0,8);out.push(`<div class="sec"><b>${h}</b>${rows.length>8?`<small style="color:var(--muted)"> · ${X('أول ٨ من '+rows.length+' — وضّح أكثر','first 8 of '+rows.length+' — refine')}</small>`:''}</div>`+sh.map(r=>{SR.push(r);return `<button class="food" data-a="srGo" data-v="${SR.length-1}"><span class="si" style="width:30px;height:30px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--acc)">${I[r.ic]||I.search}</span><div class="tx">${esc(r.t)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</div></button>`}).join(''))};
+ if(!srN(q)){grp(X('أقسام سريعة','Quick links'),SRCH.slice(0,7).map((x,i)=>({t:X(x[0],x[1]),a:x[3],v:x[4],ic:x[5],s:7-i})));return out.join('')}
+ const mine=[],seen=new Set();Object.keys(S.foods||{}).sort().reverse().forEach(d=>(S.foods[d]||[]).forEach(f=>{const k=srN(f.name);if(seen.has(k))return;const s=srScore(q,f.name,f.serving);if(s){seen.add(k);mine.push({t:f.name,sub:`${fmtD(d)} · ${r0(f.kcal*(f.q||1))} kcal`,a:'srDay',v:d,ic:'food',s})}}));
+ (S.saved||[]).forEach(m=>{const s=srScore(q,m.name,m.items.map(x=>x.name).join(' '));if(s)mine.push({t:m.name,sub:X('وجبة محفوظة','Saved meal')+` · ${r0(sum(m.items).kcal)} kcal`,a:'srSaved',v:m.id,ic:'star',s})});
+ grp(X('أكلك المسجّل','Your log'),mine);
+ grp(X('أقسام التطبيق','App sections'),SRCH.map(x=>({t:X(x[0],x[1]),a:x[3],v:x[4],ic:x[5],s:srScore(q,X(x[0],x[1]),x[0]+' '+x[1]+' '+x[2])})).filter(r=>r.s));
+ grp(X('قائمة الأكل النموذجية','Sample foods'),SAMPLE.map(f=>({t:X(f[1],f[2]),sub:`${X(f[3],f[4])} · ${f[5]} kcal`,a:'srSample',v:f[0],ic:'food',s:srScore(q,X(f[1],f[2]),f[1]+' '+f[2])})).filter(r=>r.s));
+ grp(X('التمارين','Exercises'),Object.keys(EX).map(k=>{const e=EX[k];return {t:X(e[0],e[1]),sub:X(e[2],e[3]),a:'tab',v:'work',ic:'dumb',s:srScore(q,X(e[0],e[1]),e[0]+' '+e[1]+' '+e[2]+' '+e[3])}}).filter(r=>r.s));
+ return out.length?out.join(''):`<div class="empty"><b>${X('ما لقينا شي لـ «','Nothing found for “')}${esc(q)}${X('»','”')}</b>${X('جرّب كلمة ثانية، مثلًا: «دجاج»، «ماي»، «وزن».','Try another word, e.g. “chicken”, “water”, “weight”.')}</div>`}
+function searchSheet(){return `<h3>${I.search.replace('<svg','<svg style="width:22px;height:22px;color:var(--acc)"')} ${X('دوّر في FUELFIT','Search FUELFIT')}</h3>
+ <input class="input" id="srQ" type="search" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="${X('دوّر في FUELFIT…','Search FUELFIT…')}" value="${esc(sheet.q||'')}">
+ <div id="srRes" style="margin-top:8px">${srList(sheet.q||'')}</div>`}
+let srT=null;
+document.addEventListener('input',e=>{if(e.target.id==='srQ'&&sheet&&sheet.t==='search'){sheet.q=e.target.value;clearTimeout(srT);srT=setTimeout(()=>{const r=$('#srRes');if(r)r.innerHTML=srList(sheet.q)},120)}});
+document.addEventListener('keydown',e=>{if(!sheet||sheet.t!=='search')return;if(e.key==='Escape'){sheet=null;renderSheet()}else if(e.key==='Enter'&&e.target.id==='srQ'){e.preventDefault();clearTimeout(srT);$('#srRes').innerHTML=srList(sheet.q||'');if(SR.length)A.srGo('0')}});
+function renderSheet(){const el=$('#sheet');if(!sheet){el.innerHTML='';return}let c='';if(sheet.t==='search')c=searchSheet();
  if(sheet.t==='food')c=foodSheet();else if(sheet.t==='weight')c=weightSheet();else if(sheet.t==='drink')c=drinkSheet();else if(sheet.t==='session')c=sessionSheet();else if(sheet.t==='day')c=daySheet();else if(sheet.t==='tpl')c=tplSheet();else if(sheet.t==='goals')c=goalSheet();else if(sheet.t==='est')c=estSheet();else if(sheet.t==='hk')c=hkSheet();else if(sheet.t==='privacy')c=privacySheet();else if(sheet.t==='saveMeal')c=saveMealSheet();
  el.innerHTML=c?`<div class="sheet-bg" data-a="closeBg"><div class="sheet" role="dialog"><div class="grab"></div>${c}</div></div>`:'';}
-function foodSheet(){const s=sheet;const m=MEALS.find(x=>x[0]===s.meal)||MEALS[0];const tabs=[['manual',X('يدوي','Manual')],['sample',X('قائمة نموذجية','Sample list')],['saved',X('محفوظ','Saved')]];
+// ===== التعرّف على الوجبة من صورة (تقدير تقريبي بالذكاء الاصطناعي عبر FIKKHA AI Worker — المفتاح بس في Cloudflare) =====
+I.cam=sv('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>');I.pic=sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>');
+const MEALW='https://raff-ai.dentistalfahad.workers.dev';
+function mealShrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+async function mealRecognise(img){const lang=S.lang==='en'?'English':'Arabic (Kuwaiti names for local dishes)';
+ const prompt=`You are a nutrition assistant. Identify every food and drink visible in this meal photo (Kuwaiti and Gulf dishes are common: machboos, mutabbaq, harees, jareesh, balaleet, luqaimat, biryani, shawarma, etc.). Estimate each portion from the plate size and what is visible. Use typical recipes. Return ONLY JSON: {"meal": short meal name in ${lang}, "items": [{"name": food name in ${lang}, "grams": estimated grams as a number, "kcal": number, "p": protein grams, "c": carbohydrate grams, "f": fat grams, "fib": fiber grams}], "confidence": "high" or "medium" or "low", "note": one short sentence in ${lang} saying what is uncertain (hidden oil, sauce, portion) or null}. If there is no food in the photo return {"items": []}.`;
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ try{const r=await fetch(MEALW+'/vision',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image:img})});const j=await r.json().catch(()=>null);if(!r.ok||!j||j.error)throw new Error('ai');return j}finally{clearTimeout(tm)}}
+function mealTab(s,m){const a=s.ai||{};const pk=a.portion||1;
+ if(!a.img)return `<div class="info">${I.spark}<span>${X('صوّر صحنك من فوق وبيقدّر لك الذكاء الاصطناعي الأصناف والسعرات تقريبيًا. تقدر تعدّل بعدها.','Photograph your plate from above and AI will roughly estimate the items and calories. You can edit afterwards.')}</span></div>
+  <div class="row" style="margin-top:10px"><button class="btn" data-a="mealPhoto" data-v="cam">${I.cam}${X('صوّر وجبتك','Take a photo')}</button><button class="btn ghost" data-a="mealPhoto" data-v="lib">${I.pic}${X('من الصور','From photos')}</button></div>
+  <p class="why">${X('الصورة تنرسل للذكاء الاصطناعي عشان التحليل بس، وما تنحفظ عندنا.','The photo is sent to AI only for the analysis and is not stored by us.')}</p>`;
+ const pic=`<img src="${a.img}" alt="" style="width:100%;max-height:190px;object-fit:cover;border-radius:14px;display:block">`;
+ if(a.busy)return `${pic}<div class="info" style="margin-top:10px">${I.spark}<span>${X('قاعد أحلل وجبتك…','Analysing your meal…')}</span></div>`;
+ if(a.err)return `${pic}<div class="info" style="margin-top:10px">${I.alert}<span>${esc(a.err)}</span></div><div class="row" style="margin-top:10px"><button class="btn" data-a="mealPhoto" data-v="cam">${I.cam}${X('صوّر مرة ثانية','Try again')}</button><button class="btn ghost" data-a="fTab" data-v="manual">${X('اكتب يدوي','Type it in')}</button></div>`;
+ const it=a.items||[];const tot=it.reduce((t,x)=>({kcal:t.kcal+x.kcal*pk,p:t.p+x.p*pk,c:t.c+x.c*pk,f:t.f+x.f*pk}),{kcal:0,p:0,c:0,f:0});
+ const conf={high:X('ثقة عالية','high confidence'),medium:X('ثقة متوسطة','medium confidence'),low:X('ثقة قليلة','low confidence')}[a.conf]||'';
+ return `${pic}<div class="sec" style="margin-top:10px"><b>${esc(a.meal||X('وجبتك','Your meal'))}</b>${conf?`<small style="color:var(--muted)"> · ${conf}</small>`:''}</div>
+  ${it.length?it.map((x,i)=>`<div class="fi"><div class="tx">${esc(x.name)}<small><bdi dir="ltr">~${r0(x.grams*pk)} g · P ${r0(x.p*pk)} · C ${r0(x.c*pk)} · F ${r0(x.f*pk)}</bdi></small></div><span class="k num">${r0(x.kcal*pk)}</span><button class="x" data-a="mealEdit" data-v="${i}" aria-label="${X('عدّل','Edit')}">${I.note}</button><button class="x" data-a="mealDel" data-v="${i}" aria-label="${X('شيل','Remove')}">${I.x}</button></div>`).join(''):`<div class="empty">${X('ما لقيت أكل واضح بالصورة — جرّب صورة أقرب أو اكتبه يدوي.','No clear food found — try a closer photo or type it in.')}</div>`}
+  ${it.length?`<p class="label" style="margin-top:8px">${X('حجم الحصة','Portion')}</p><div class="chips">${[[.5,'½'],[1,'1'],[1.5,'1½'],[2,'2']].map(p=>`<button class="chip ${pk===p[0]?'on':''}" data-a="mealPortion" data-v="${p[0]}">× ${p[1]}</button>`).join('')}</div>
+  <div class="fi" style="margin-top:8px"><div class="tx"><b>${X('المجموع التقريبي','Approx. total')}</b><small><bdi dir="ltr">P ${r0(tot.p)} · C ${r0(tot.c)} · F ${r0(tot.f)}</bdi></small></div><span class="k num">${r0(tot.kcal)} kcal</span></div>
+  <p class="why">${a.note?esc(a.note)+' ':''}${X('هذا تقدير تقريبي من الصورة — الزيت والصوصات المخفية ممكن تزيد السعرات.','This is a rough estimate from the photo — hidden oil and sauces can add calories.')}</p>
+  <button class="btn" style="margin-top:6px" data-a="mealAdd">${I.check}${X('أضف لـ ','Add to ')+X(m[1],m[2])}</button>`:''}
+  <button class="btn ghost" style="margin-top:8px" data-a="mealPhoto" data-v="cam">${I.cam}${X('صورة ثانية','Another photo')}</button>`}
+function foodSheet(){const s=sheet;const m=MEALS.find(x=>x[0]===s.meal)||MEALS[0];const tabs=[['photo',X('صوّر','Photo')],['manual',X('يدوي','Manual')],['sample',X('قائمة نموذجية','Sample list')],['saved',X('محفوظ','Saved')]];
  let b='';
- if(s.tab==='manual'){const f=s.f||{};b=`<p class="label">${X('اسم الأكل','Food name')}</p><input class="input" id="fName" value="${esc(f.name||'')}" placeholder="${X('مثلًا: ساندويش دجاج','e.g. chicken sandwich')}">
+ if(s.tab==='photo'){b=mealTab(s,m)}
+ else if(s.tab==='manual'){const f=s.f||{};b=`<p class="label">${X('اسم الأكل','Food name')}</p><input class="input" id="fName" value="${esc(f.name||'')}" placeholder="${X('مثلًا: ساندويش دجاج','e.g. chicken sandwich')}">
   <div class="row"><div><p class="label">${X('الحصة','Serving')}</p><input class="input" id="fServ" value="${esc(f.serving||'')}" placeholder="${X('مثلًا: ١ صحن','e.g. 1 plate')}"></div><div><p class="label">${X('العدد','Servings')}</p><input class="input num" id="fQ" inputmode="decimal" value="${f.q||1}"></div></div>
   <div class="fl"><div><p class="label">${X('سعرات','kcal')}</p><input class="input num" id="fK" inputmode="decimal" value="${f.kcal??''}"></div><div><p class="label">${X('بروتين g','Protein g')}</p><input class="input num" id="fP" inputmode="decimal" value="${f.p??''}"></div><div><p class="label">${X('كارب g','Carbs g')}</p><input class="input num" id="fC" inputmode="decimal" value="${f.c??''}"></div><div><p class="label">${X('دهون g','Fat g')}</p><input class="input num" id="fF" inputmode="decimal" value="${f.f??''}"></div><div><p class="label">${X('ألياف g','Fiber g')}</p><input class="input num" id="fB" inputmode="decimal" value="${f.fib??''}"></div></div>
   <label class="chip" style="margin-top:10px"><input type="checkbox" id="fSave"> ${X('احفظه في المحفوظات','Save to my foods')}</label>
@@ -817,13 +879,32 @@ const A={
   const first=!S.profile,prevP=S.profile||{};const planChanged=!S.plan||['goal','days','dur','place','exp'].some(k=>JSON.stringify(d[k])!==JSON.stringify((S.profile||{})[k]))||JSON.stringify(d.inj)!==JSON.stringify((S.profile||{}).inj)||JSON.stringify(d.equip)!==JSON.stringify((S.profile||{}).equip);
   S.profile=d;if(first&&!S.weights.some(w=>w.d===dkey()))S.weights.push({id:uid(),d:dkey(),kg:r1(d.w),src:'manual'});
   if(planChanged){const op=S.plan,keep=op&&!first&&d.place===prevP.place&&op.tpl!==prefTpl(prevP);S.plan=buildPlan(d,keep?op.tpl:null,op&&op.focus)}save();ob=null;view='app';tab='home';homeAnim=false;render();toast(first?X('جاهز! هذي خطتك وأهدافك','All set! Here are your goals and plan'):X('انحفظ ملفك','Profile saved'))},
- addFood(m){sheet={t:'food',meal:m||autoMeal(),tab:'manual'};renderSheet();setTimeout(()=>{const i=$('#fName');i&&i.focus()},60)},
+ addFood(m){sheet={t:'food',meal:m||autoMeal(),tab:'photo'};renderSheet()},
+ srOpen(){sheet={t:'search',q:''};renderSheet();setTimeout(()=>{const i=$('#srQ');i&&i.focus()},60)},
+ srGo(i){const r=SR[+i];if(!r)return;sheet=null;renderSheet();if(r.a==='tab'){A.tab(r.v);return}if(A[r.a])A[r.a](r.v||undefined)},
+ srDay(d){tab='food';foodDay=d;sheet=null;window.scrollTo(0,0);render()},
+ srSaved(){sheet={t:'food',meal:autoMeal(),tab:'saved'};renderSheet()},
+ srSample(id){sheet={t:'food',meal:autoMeal(),tab:'manual'};A.pickSample(id)},
+ mealPhoto(v){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(v==='cam')inp.setAttribute('capture','environment');inp.style.display='none';
+  inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f||!sheet||sheet.t!=='food')return;const sh=sheet;let img;try{img=await mealShrink(f)}catch(e){return toast(X('ما قدرنا نفتح الصورة','Couldn’t open the photo'))}
+   sh.tab='photo';sh.ai={img,busy:true,portion:1};renderSheet();
+   try{const j=await mealRecognise(img);const n=v=>Math.max(0,+v||0);
+    sh.ai={img,portion:1,meal:String(j.meal||'').slice(0,60),conf:j.confidence,note:j.note?String(j.note).slice(0,200):'',items:(Array.isArray(j.items)?j.items:[]).slice(0,12).map(x=>({name:String(x.name||'').slice(0,60)||X('صنف','Item'),grams:n(x.grams),kcal:n(x.kcal),p:n(x.p),c:n(x.c),f:n(x.f),fib:n(x.fib)}))}}
+   catch(e){sh.ai={img,err:navigator.onLine===false?X('ما في إنترنت — جرّب بعدين أو اكتبه يدوي.','No internet — try later or type it in.'):X('ما قدرنا نحلل الصورة الحين — جرّب مرة ثانية أو اكتبه يدوي.','Couldn’t analyse the photo right now — try again or type it in.')}}
+   if(sheet===sh)renderSheet()};
+  document.body.appendChild(inp);inp.click()},
+ mealDel(i){const a=sheet&&sheet.ai;if(!a||!a.items)return;a.items.splice(+i,1);renderSheet()},
+ mealPortion(v){const a=sheet&&sheet.ai;if(!a)return;a.portion=+v||1;renderSheet()},
+ mealEdit(i){const a=sheet&&sheet.ai;const x=a&&a.items&&a.items[+i];if(!x)return;const pk=a.portion||1;a.items.splice(+i,1);sheet.tab='manual';sheet.f={name:x.name,serving:`~${r0(x.grams*pk)} g`,kcal:r0(x.kcal*pk),p:r0(x.p*pk),c:r0(x.c*pk),f:r0(x.f*pk),fib:r0(x.fib*pk),q:1,src:'ai'};renderSheet()},
+ mealAdd(){const a=sheet&&sheet.ai;if(!a||!a.items||!a.items.length)return;const pk=a.portion||1,t=Date.now();
+  a.items.forEach(x=>dayFoods(foodDay).push({id:uid(),meal:sheet.meal,name:x.name,serving:`~${r0(x.grams*pk)} g`,q:1,kcal:r0(x.kcal*pk),p:r0(x.p*pk),c:r0(x.c*pk),f:r0(x.f*pk),fib:r0(x.fib*pk),src:'ai',t}));
+  const n=a.items.length;save();sheet=null;render();toast(X(`انضاف ${n} ${n===1?'صنف':'أصناف'} (تقدير تقريبي)`,`Added ${n} item${n===1?'':'s'} (rough estimate)`))},
  fTab(v){sheet.tab=v;renderSheet()},
  pickSample(id){const f=SAMPLE.find(x=>x[0]===id);sheet.tab='manual';sheet.f={name:X(f[1],f[2]),serving:X(f[3],f[4]),kcal:f[5],p:f[6],c:f[7],f:f[8],fib:f[9],q:1,src:'sample'};renderSheet()},
  saveFood(){const g=id=>num(($(id)||{}).value);const name=($('#fName').value||'').trim();if(!name)return toast(X('اكتب اسم الأكل','Enter a food name'));const k=g('#fK');if(k==null)return toast(X('اكتب السعرات','Enter calories'));const q=g('#fQ');
   if(k<0||['#fP','#fC','#fF','#fB'].some(id=>(g(id)||0)<0))return toast(X('الأرقام لازم تكون موجبة','Values can’t be negative'));if(q!=null&&q<=0)return toast(X('العدد لازم يكون أكبر من صفر','Servings must be more than zero'));
   const f={id:uid(),meal:sheet.meal,name,serving:($('#fServ').value||'').trim(),q:q||1,kcal:k,p:g('#fP')||0,c:g('#fC')||0,f:g('#fF')||0,fib:g('#fB')||0,src:(sheet.f&&sheet.f.src)||'manual',t:Date.now()};
-  dayFoods(foodDay).push(f);if($('#fSave')&&$('#fSave').checked)S.saved.push({id:uid(),name,items:[Object.assign({},f,{id:uid()})]});save();sheet=null;render();toast(X('انضاف','Added'))},
+  dayFoods(foodDay).push(f);if($('#fSave')&&$('#fSave').checked)S.saved.push({id:uid(),name,items:[Object.assign({},f,{id:uid()})]});const back=sheet.ai&&sheet.ai.items&&sheet.ai.items.length&&sheet.f&&sheet.f.src==='ai';save();if(back){sheet.tab='photo';sheet.f=null;render();renderSheet();toast(X('انضاف — باقي أصناف الصورة تحت','Added — the rest of the photo items are below'));return}sheet=null;render();toast(X('انضاف','Added'))},
  delFood(id){const l=dayFoods(foodDay),i=l.findIndex(f=>f.id===id);if(i<0)return;const it=l.splice(i,1)[0];save();render();toast(X('انحذف','Removed'),()=>{l.splice(i,0,it);save();render()})},
  saveMeal(m){sheet={t:'saveMeal',meal:m};renderSheet()},
  doSaveMeal(){const items=dayFoods(foodDay).filter(f=>f.meal===sheet.meal).map(f=>Object.assign({},f,{id:uid()}));S.saved.push({id:uid(),name:($('#smName').value||'').trim()||X('وجبة','Meal'),items});save();sheet=null;renderSheet();toast(X('انحفظت الوجبة','Meal saved'))},
