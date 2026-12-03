@@ -171,6 +171,11 @@ html[dir=rtl] .flip svg{transform:scaleX(-1)}
 .gmatch button.on{border-color:#33C27F;color:#33C27F}
 .gymb{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 8px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:start}
 .gymb svg{width:22px;height:22px;color:var(--acc);flex:none}.gymb b{font-size:14.5px}.gymb small{display:block;font-size:12px;color:var(--muted)}
+.gymw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.gymw .gymb{margin:0}
+.ctype{display:flex;gap:6px;flex-wrap:wrap}.ctype .chip{height:36px;padding:0 11px;font-size:13.5px}
+.ibg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ibg .label{margin:4px 2px 3px;font-size:12.5px}.ibg .input{height:44px}
+.ibd{font-size:12px;font-weight:700}.ibd.up{color:var(--red)}.ibd.dn{color:#33C27F}.ibd.gd{color:#33C27F}.ibd.bd{color:var(--red)}
+.ibrow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-top:1px solid var(--line);font-size:13.5px}.ibrow:first-child{border-top:0}.ibrow .tx{flex:1}.ibrow small{color:var(--muted)}
 .cue{font-size:13px;color:var(--muted);margin:6px 0;line-height:1.55}
 .ex .sug{font-size:12.5px;color:var(--green);background:var(--green-soft);border-radius:10px;padding:5px 9px;margin:6px 0;display:inline-block}
 .sets{display:grid;grid-template-columns:28px 1fr 1fr 44px;gap:6px;align-items:center;margin-top:4px}
@@ -481,7 +486,7 @@ const LOGO=(s,anim)=>`<span class="logo${anim?' lg-anim':''}" style="width:${s}p
 
 // ================= data =================
 const KEY='mizan_v1';
-const fresh=()=>({lang:'ar',set:{theme:'auto',units:{w:'kg',h:'cm',v:'ml'},bmi:false},profile:null,goals:null,foods:{},water:{},weights:[],saved:[],plan:null,sessions:[],active:null,health:{lastSync:null,hr:[],energy:[],steps:[],workouts:[]},flags:{notice:false,intro:false}});
+const fresh=()=>({lang:'ar',set:{theme:'auto',units:{w:'kg',h:'cm',v:'ml'},bmi:false},profile:null,goals:null,foods:{},water:{},weights:[],saved:[],plan:null,sessions:[],active:null,health:{lastSync:null,hr:[],energy:[],steps:[],workouts:[]},inbody:[],cardio:[],flags:{notice:false,intro:false}});
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
 if(!S)S=fresh();{const f=fresh();for(const k in f)if(S[k]==null)S[k]=f[k];S.set=Object.assign(f.set,S.set);S.set.units=Object.assign(f.set.units,S.set.units||{});S.flags=Object.assign(f.flags,S.flags);S.health=Object.assign(f.health,S.health)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast(X('المساحة ممتلية','Storage full'))}};
@@ -501,7 +506,8 @@ const ACT={sed:[1.2,'قليل الحركة','Sedentary','دوام مكتبي و�
 const GOALS={loss:['نزول دهون','Fat loss'],maint:['محافظة','Maintenance'],muscle:['بناء عضل','Muscle gain'],strength:['قوة','Strength'],general:['لياقة عامة','General fitness']};
 function calc(p){if(!p||!p.w||!p.h||!p.age)return null;
  const w=p.w,h=p.h,a=p.age;let bmr,formula;
- if(p.bf&&p.bf>3&&p.bf<60){const lbm=w*(1-p.bf/100);bmr=370+21.6*lbm;formula='Katch-McArdle'}
+ if(p.ibBmr>700&&p.ibBmr<4000){bmr=p.ibBmr;formula=X('الإنبادي','InBody')}
+ else if(p.bf&&p.bf>3&&p.bf<60){const lbm=w*(1-p.bf/100);bmr=370+21.6*lbm;formula='Katch-McArdle'}
  else{bmr=10*w+6.25*h-5*a+(p.sex==='m'?5:p.sex==='f'?-161:-78);formula='Mifflin-St Jeor'+(p.sex?'':X(' (متوسط الجنسين)',' (sex-neutral average)'))}
  const af=(ACT[p.act]||ACT.light)[0],tdee=bmr*af;let target=tdee,adj=0,notes=[];
  const floor=Math.max(bmr,p.sex==='m'?1500:p.sex==='f'?1200:1350);
@@ -511,7 +517,8 @@ function calc(p){if(!p||!p.w||!p.h||!p.age)return null;
  target=Math.round(target/10)*10;
  const bmi=w/((h/100)**2);const refW=bmi>30?27*((h/100)**2):w;
  const pk={loss:2,muscle:1.8,strength:1.8}[goal]||1.6;
- const prot=r0(refW*pk),fat=r0(Math.max(target*0.27/9,0.6*refW)),carbs=Math.max(0,r0((target-prot*4-fat*9)/4)),fib=r0(target/1000*14);
+ const lbmP=p.bf>3&&p.bf<60?w*(1-p.bf/100):0;
+ const prot=lbmP?r0(Math.max(lbmP*({loss:2.3,muscle:2.2,strength:2.2}[goal]||1.9),refW*1.2)):r0(refW*pk),fat=r0(Math.max(target*0.27/9,0.6*refW)),carbs=Math.max(0,r0((target-prot*4-fat*9)/4)),fib=r0(target/1000*14);
  const water=Math.round(w*35/100)*100;
  return {bmr:r0(bmr),formula,tdee:r0(tdee),af,target,adj:r0(adj),floor:notes.includes('floor'),p:prot,c:carbs,f:fat,fib,water,bmi:r1(bmi),goal}}
 const goals=()=>{const c=calc(S.profile)||{target:2000,p:120,c:220,f:65,fib:28,water:2500};const g=S.goals||{};return {kcal:g.kcal||c.target,p:g.p||c.p,c:g.c||c.c,f:g.f||c.f,fib:g.fib||c.fib,water:g.water||c.water,custom:!!S.goals}};
@@ -626,10 +633,12 @@ function weekNut(){const days=[];for(let i=6;i>=0;i--){const k=addDays(dkey(),-i
 function workV(){if(!S.plan)return `<div class="empty"><b>${X('ما عندك خطة للحين','No plan yet')}</b>${X('سوّ ملفك (الهدف، الأيام، الأدوات) ونطلع لك خطة تقدر تعدّلها.','Set up your profile (goal, days, equipment) and we’ll build an editable plan.')}</div><button class="btn" data-a="editProfile">${X('سوّ ملفك','Set up profile')}</button>`;
  const p=S.plan,tp=todayPlan(),dows=[X('أحد','Sun'),X('اثنين','Mon'),X('ثلاثاء','Tue'),X('أربعاء','Wed'),X('خميس','Thu'),X('جمعة','Fri'),X('سبت','Sat')];
  return `${S.active?`<button class="btn" data-a="openSession">${I.play}${X('كمّل التمرين الشغال','Continue the current workout')}</button>`:''}
- <button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('شنو هالجهاز؟ صوّره','What’s this machine? Snap it')}</b><small>${X('واضغط مطوّل على اسم أي تمرين تطلع لك صورته','Long-press any exercise name to see how it’s done')}</small></span></button>
+ <div class="gymw"><button class="gymb" data-a="gymPhoto" data-v="cam">${I.cam}<span><b>${X('شنو هالجهاز؟','What’s this machine?')}</b><small>${X('صوّره ونقولك','Snap it and we’ll tell you')}</small></span></button><button class="gymb" data-a="cdOpen">${I.heart}<span><b>${X('سجّل كارديو','Log cardio')}</b><small>${X('صوّر الجهاز أو الساعة','Snap machine or watch')}</small></span></button></div>
+ <p class="why" style="margin:-2px 4px 8px">${X('اضغط مطوّل على اسم أي تمرين تطلع لك صورته.','Long-press any exercise name to see how it’s done.')}</p>
  <div class="plan"><div class="sec" style="margin-top:2px"><b>${X(TPL[p.tpl].ar,TPL[p.tpl].en)}</b><button data-a="tplSheet">${X('غيّر القالب','Change template')}</button></div>
  ${p.days.map((d,i)=>`<button class="wday ${tp&&!tp.rest&&tp.i===i?'today':''}" style="width:100%;text-align:start" data-a="dayDetail" data-v="${i}"><span class="d"><b>${dows[p.sched[i]]}</b></span><span class="tx"><b>${dayName(d)}</b><small>${d.ex.map(e=>exName(e.id)).slice(0,3).join('، ')}${d.ex.length>3?'…':''}</small></span>${I.chev.replace('<svg','<svg style="width:18px;height:18px;color:var(--muted)"')}</button>`).join('')}
  <div class="info" style="margin-bottom:2px">${I.info}<span>${X('الأيام الباقية راحة. خطة مبدئية مبنية على هدفك وخبرتك — مو «نظام عالمي واحد». عدّلها على راحتك، ووقف قبل الفشل العضلي بعدة أو عدتين.','Other days are rest. A starting plan built on your goal and experience — not one “world standard”. Adjust freely, and stop 1–2 reps before failure.')}</span></div></div>
+ ${cdCard()}
  <div class="sec"><b>${X('السجل','History')}</b><span>${S.sessions.length}</span></div>
  ${S.sessions.length?S.sessions.slice().reverse().slice(0,20).map(s=>{const sets=s.ex.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0);return `<div class="drow"><span class="qi" style="background:#33C27F">${I.check}</span><div class="tx"><b>${esc(s.name)}</b><small>${fmtD(s.date)} · ${sets} ${X('مجموعة','sets')} · ${s.dur||0} ${X('د','min')}${s.demo?' · DEMO':''}</small></div></div>`}).join(''):`<div class="empty">${X('ما في تمارين مسجلة','No workouts logged yet')}</div>`}`}
 
@@ -651,9 +660,10 @@ function progV(){const k=dkey(),g=goals(),c=calc(S.profile);
  ${weightChart()}
  <div class="info">${I.info}<span>${X('الوزن اليومي يتذبذب ١–٢ كغ بسبب الماي والملح والأكل والهضم — هذا مو دهون. تابع متوسط الأسبوع.','Daily weight can swing 1–2 kg with water, salt, food and digestion — that isn’t fat. Watch the weekly average.')}</span></div>
  <button class="btn soft sm" data-a="weightSheet" style="margin-bottom:6px">${I.plus}${X('سجّل وزن','Log weight')}</button>
+ ${ibCard()}
  <div class="sec"><b>${X('ملخص الأسبوع','Weekly summary')}</b><span>${X('آخر ٧ أيام','Last 7 days')}</span></div>
  <div class="grid2"><div class="stat"><small>${X('تمارين','Workouts')}</small><b class="num">${weekWorkouts()}</b> <em>/ ${S.plan?S.plan.days.length:'—'}</em></div><div class="stat"><small>${X('متوسط السعرات','Avg calories')}</small><b class="num">${n?r0(kc/n):'—'}</b> <em>/ ${g.kcal}</em></div><div class="stat"><small>${X('متوسط البروتين','Avg protein')}</small><b class="num">${n?r0(pr/n):'—'}</b> <em>/ ${g.p} g</em></div><div class="stat"><small>${X('متوسط الماي','Avg fluids')}</small><b class="num">${wn?vOut(wt/wn):'—'}</b> <em>${vU()}</em></div>
- <div class="stat" style="grid-column:1/-1"><small>${X('متوسط الوزن هالأسبوع مقارنة باللي قبله','This week’s average weight vs last week')}</small><b class="num">${thisW?wOut(thisW)+' '+wU():'—'}</b> <em>${thisW&&lastW?(thisW-lastW>=0?'+':'')+r1(wOut(thisW)-wOut(lastW))+' '+wU():''}</em></div></div>
+ ${(w=>`<div class="stat" style="grid-column:1/-1"><small>${X('كارديو هالأسبوع','Cardio this week')}</small><b class="num">${w.n?r0(w.min):'—'}</b> <em>${X('دقيقة','min')}${w.n?` · ${w.n} ${X('مرات','sessions')} · ~${r0(w.kcal)} kcal`:''}</em></div>`)(cdWeek())}<div class="stat" style="grid-column:1/-1"><small>${X('متوسط الوزن هالأسبوع مقارنة باللي قبله','This week’s average weight vs last week')}</small><b class="num">${thisW?wOut(thisW)+' '+wU():'—'}</b> <em>${thisW&&lastW?(thisW-lastW>=0?'+':'')+r1(wOut(thisW)-wOut(lastW))+' '+wU():''}</em></div></div>
  <div class="sec"><b>${X('متوسطات أسبوعية','Weekly averages')}</b></div><div class="card" style="padding:2px 12px">${wk.map(([f,t,a])=>`<div class="kv"><span>${fmtD(f)} – ${fmtD(t)}</span><b class="num">${a?wOut(a)+' '+wU():'—'}</b></div>`).join('')}</div>
  ${S.set.bmi&&c?`<div class="sec"><b>${X('مؤشر كتلة الجسم (BMI)','Body mass index (BMI)')}</b><span class="pill p-est">${X('فحص تقريبي','rough screen')}</span></div><div class="card" style="padding:10px 12px"><div class="big num">${c.bmi} <small>${BMICAT(c.bmi)}</small></div><p class="why">${X('BMI ما يفرق بين العضل والدهون ولا يعكس توزيع الدهون — مؤشر تقريبي بس، مو تشخيص.','BMI can’t tell muscle from fat or show where fat is stored — a rough screen only, not a diagnosis.')}</p></div>`:''}
  <div class="sec"><b>Apple Health / Watch</b><span class="pill ${hk.lastSync?'p-hk':'p-off'}">${hk.lastSync?X('بيانات مستوردة','imported data'):X('غير متصل','not connected')}</span></div>
@@ -667,6 +677,7 @@ function meV(){const p=S.profile,c=calc(p),g=goals();
  <p class="label2">${X('ملفي وأهدافي','Profile & goals')}</p>
  <div class="card">${p?`<button class="set" data-a="editProfile"><span class="si">${I.user}</span><div class="tx">${(eg=>X(GOALS[eg][0],GOALS[eg][1]))(GOALS[c&&c.goal]?c.goal:GOALS[p.goal]?p.goal:'maint')}${p.preg&&p.goal&&p.goal!=='maint'?` <small style="display:inline">${X('(بسبب الحالة الصحية)','(due to health status)')}</small>`:''}<small>${p.age} ${X('سنة','y')} · ${hOut(p.h)} · ${wOut(p.w)} ${wU()} · ${X(ACT[p.act||'light'][1],ACT[p.act||'light'][2])}</small></div>${I.chev}</button>`:`<button class="set" data-a="editProfile"><span class="si">${I.user}</span><div class="tx">${X('سوّ ملفك','Set up your profile')}<small>${X('عشان نحسب احتياجك ونطلع خطتك','To estimate your needs and build your plan')}</small></div>${I.chev}</button>`}
  <button class="set" data-a="goalSheet"><span class="si">${I.target}</span><div class="tx">${X('أهدافي اليومية','Daily goals')}<small class="num">${g.kcal} kcal · P ${g.p} · C ${g.c} · F ${g.f} · ${X('ألياف','fiber')} ${g.fib} · ${vOut(g.water)} ${vU()}${g.custom?' · '+X('معدّلة يدويًا','custom'):''}</small></div>${I.chev}</button>
+ <button class="set" data-a="ibOpen"><span class="si">${I.scale}</span><div class="tx">${X('الإنبادي (اختياري)','InBody (optional)')}<small>${S.inbody.length?(l=>`${fmtD(l.d)} · ${l.bf!=null?X('دهون','fat')+' '+l.bf+'%':''}`)(S.inbody[S.inbody.length-1]):X('صوّرها أو ارفعها ويتعدّل برنامجك عليها','Snap or upload it and your plan adapts')}</small></div>${I.chev}</button>
  ${c?`<button class="set" data-a="estSheet"><span class="si">${I.info}</span><div class="tx">${X('كيف حسبنا احتياجك؟','How we estimated your needs')}<small>${c.formula} · BMR ${c.bmr} · TDEE ${c.tdee}</small></div>${I.chev}</button>`:''}</div>
  <p class="label2">${X('الإعدادات','Settings')}</p>
  <div class="card"><div class="set"><span class="si">${I.globe}</span><div class="tx">${X('اللغة','Language')}</div>${seg('setLang',[['ar','العربية'],['en','English']],S.lang)}</div>
@@ -770,7 +781,7 @@ let srT=null;
 document.addEventListener('input',e=>{if(e.target.id==='srQ'&&sheet&&sheet.t==='search'){sheet.q=e.target.value;clearTimeout(srT);srT=setTimeout(()=>{const r=$('#srRes');if(r)r.innerHTML=srList(sheet.q)},120)}});
 document.addEventListener('keydown',e=>{if(!sheet||sheet.t!=='search')return;if(e.key==='Escape'){sheet=null;renderSheet()}else if(e.key==='Enter'&&e.target.id==='srQ'){e.preventDefault();clearTimeout(srT);$('#srRes').innerHTML=srList(sheet.q||'');if(SR.length)A.srGo('0')}});
 function renderSheet(){const el=$('#sheet');if(!sheet){el.innerHTML='';return}let c='';if(sheet.t==='search')c=searchSheet();
- if(sheet.t==='food')c=foodSheet();else if(sheet.t==='weight')c=weightSheet();else if(sheet.t==='drink')c=drinkSheet();else if(sheet.t==='session')c=sessionSheet();else if(sheet.t==='day')c=daySheet();else if(sheet.t==='tpl')c=tplSheet();else if(sheet.t==='goals')c=goalSheet();else if(sheet.t==='est')c=estSheet();else if(sheet.t==='hk')c=hkSheet();else if(sheet.t==='privacy')c=privacySheet();else if(sheet.t==='saveMeal')c=saveMealSheet();
+ if(sheet.t==='food')c=foodSheet();else if(sheet.t==='weight')c=weightSheet();else if(sheet.t==='drink')c=drinkSheet();else if(sheet.t==='session')c=sessionSheet();else if(sheet.t==='day')c=daySheet();else if(sheet.t==='tpl')c=tplSheet();else if(sheet.t==='goals')c=goalSheet();else if(sheet.t==='est')c=estSheet();else if(sheet.t==='hk')c=hkSheet();else if(sheet.t==='privacy')c=privacySheet();else if(sheet.t==='saveMeal')c=saveMealSheet();else if(sheet.t==='ib')c=ibSheet();else if(sheet.t==='ibv')c=ibvSheet();else if(sheet.t==='cd')c=cdSheet();
  el.innerHTML=c?`<div class="sheet-bg" data-a="closeBg"><div class="sheet" role="dialog"><div class="grab"></div>${c}</div></div>`:'';}
 // ===== التعرّف على الوجبة من صورة (تقدير تقريبي بالذكاء الاصطناعي عبر FIKKHA AI Worker — المفتاح بس في Cloudflare) =====
 I.cam=sv('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>');I.pic=sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>');
@@ -1044,6 +1055,163 @@ Object.assign(A,{
  document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-exl]'))e.preventDefault()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov){ov=null;renderOv()}});
 })();
+
+// ===== الإنبادي (اختياري): صورة / PDF / كاميرا → الذكاء الاصطناعي يقراها → تراجعها → يتعدّل البرنامج =====
+const IBF=[['w','الوزن','Weight','w'],['bf','نسبة الدهون','Body fat','%'],['smm','الكتلة العضلية','Muscle mass (SMM)','w'],['fm','كتلة الدهون','Fat mass','w'],['bmr','معدل الحرق','BMR','kcal'],['vf','الدهون الحشوية','Visceral fat','lvl']];
+const ibUnit=u=>u==='w'?wU():u==='%'?'%':u==='kcal'?'kcal':X('مستوى','level');
+const ibOut=(k,v)=>v==null||v===''?'':IBF.find(f=>f[0]===k)[3]==='w'?wOut(v):v;
+function ibShrink(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+let pdfLib=null;
+function loadPdfJs(){if(pdfLib)return pdfLib;pdfLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok(window.pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfLib=null;no(new Error('pdfjs'))};document.head.appendChild(s)});return pdfLib}
+async function pdfToImg(file){const lib=await loadPdfJs();const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;const pg=await doc.getPage(1);const v0=pg.getViewport({scale:1});const sc=Math.min(3,1600/Math.max(v0.width,v0.height));const v=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:x,viewport:v}).promise;return c.toDataURL('image/jpeg',.85)}
+async function ibRead(img){const prompt=`Read this body composition result sheet (InBody, Tanita or a similar body-composition analyser printout or app screenshot). Return ONLY JSON with numbers converted to kilograms where needed: {"is_body_comp": true or false, "date_raw": the test date exactly as printed (e.g. "05.02.2026") or null, "date": "YYYY-MM-DD" or null, "weight_kg": number or null, "body_fat_pct": number or null, "smm_kg": skeletal muscle mass in kg or null, "fat_mass_kg": body fat mass in kg or null, "bmr_kcal": basal metabolic rate in kcal or null, "visceral_fat_level": number or null}. Take values from the main result sections (Body Composition Analysis, Muscle-Fat Analysis, Obesity Analysis "PBF", Research Parameters "Basal Metabolic Rate" and "Visceral Fat Level"), not from the Body Composition History chart or the normal ranges in brackets. Ignore handwriting and pen marks. Only use values printed on the sheet; never guess a value that is not there (use null).`;
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),40000);
+ try{const r=await fetch(MEALW+'/vision',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image:img})});let j=await r.json().catch(()=>null);
+  if(j&&typeof j.text==='string'){try{j=JSON.parse(j.text.replace(/^[^{]*/,'').replace(/[^}]*$/,''))}catch(e){}}
+  if(!r.ok||!j||j.error)throw new Error('ai');return j}finally{clearTimeout(tm)}}
+const ibNum=(v,lo,hi)=>{v=+v;return isFinite(v)&&v>=lo&&v<=hi?Math.round(v*10)/10:null};
+function ibClean(o){return {w:ibNum(o.w,20,350),bf:ibNum(o.bf,2,70),smm:ibNum(o.smm,5,120),fm:ibNum(o.fm,1,250),bmr:o.bmr==null?null:(v=>v==null?null:Math.round(v))(ibNum(o.bmr,600,4500)),vf:ibNum(o.vf,1,30)}}
+function ibCalcFor(v){const p=S.profile;if(!p)return null;const q=Object.assign({},p);if(v.w)q.w=v.w;if(v.bf!=null)q.bf=v.bf;if(v.bmr){q.ibBmr=v.bmr;q.ibD=v.d||dkey()}else{q.ibBmr=null}if(sheet&&sheet.goal)q.goal=sheet.goal;return calc(q)}
+function ibSuggest(v){const p=S.profile;if(!p||v.bf==null)return '';const m=p.sex!=='f',hi=m?25:32,lo=m?12:20;
+ if(v.bf>=hi&&p.goal!=='loss')return ['loss',X(`نسبة دهونك ${v.bf}% — ننصح يكون هدفك «خسارة دهون» مع بروتين عالي عشان تحافظ على عضلك.`,`Body fat ${v.bf}% — we suggest a “fat loss” goal with high protein to keep your muscle.`)];
+ if(v.bf<=lo&&p.goal==='loss')return ['muscle',X(`نسبة دهونك ${v.bf}% قليلة — ننصح يكون هدفك «بناء عضل» أو محافظة بدل التنشيف.`,`Body fat ${v.bf}% is already low — consider “muscle gain” or maintenance instead of cutting.`)];return ''}
+function ibPrev(){const v=sheet.v,p=S.profile;if(!p)return `<div class="warn">${I.alert}<span>${X('سوّ ملفك أول عشان نقدر نعدّل برنامجك. الحين بس بنحفظ القراءة.','Set up your profile first so we can adjust your plan. For now we’ll just save the reading.')}</span></div>`;
+ const a=calc(p),b=ibCalcFor(v);if(!a||!b)return '';const sg=ibSuggest(v);
+ return `<div class="card" style="padding:4px 12px;margin-top:8px"><div class="kv"><span>${X('السعرات اليومية','Daily calories')}</span><b class="num">${a.target} → ${b.target}</b></div><div class="kv"><span>${X('البروتين','Protein')}</span><b class="num">${a.p} → ${b.p} g</b></div><div class="kv"><span>${X('المعادلة','Formula')}</span><b>${b.formula}</b></div></div>
+ ${sg?`<div class="info">${I.target}<span>${sg[1]}<br><button style="color:var(--acc);font-weight:700;margin-top:4px" data-a="ibGoal" data-v="${sheet.goal?'':sg[0]}">${sheet.goal?X('✓ بنغيّر الهدف — رجّعه','✓ Goal will change — undo'):X('غيّر هدفي','Change my goal')}</button></span></div>`:''}
+ ${S.goals?`<p class="why">${X('أهدافك اليومية معدّلة يدويًا — لما تعتمد بترجع تلقائية على أرقام الإنبادي.','Your daily goals are custom — applying will switch them back to automatic, based on the InBody.')}</p>`:''}`}
+function ibAlt(raw){const m=String(raw||'').match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{2,4})/);if(!m)return null;let a=+m[1],b=+m[2],y=+m[3];if(y<100)y+=2000;const k=(yy,mm,dd)=>yy+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');const ok=(mm,dd)=>mm>=1&&mm<=12&&dd>=1&&dd<=31&&k(y,mm,dd)<=dkey();
+ const o=[];if(ok(b,a))o.push(k(y,b,a));if(a!==b&&ok(a,b))o.push(k(y,a,b));return o.length?o:null}
+function ibSheet(){const h=sheet;
+ const head=`<h3>${I.scale.replace('<svg','<svg style="width:22px;height:22px;color:var(--acc)"')} ${X('الإنبادي','InBody')} <small style="font-size:13px;color:var(--muted);font-weight:500">${X('اختياري','optional')}</small></h3>`;
+ const pic=h.img?`<img src="${h.img}" alt="" style="width:100%;max-height:170px;object-fit:contain;border-radius:12px;background:#fff;display:block">`:'';
+ if(h.st==='pick')return `${head}<p class="why" style="margin-bottom:8px">${X('برنامجك يشتغل بدونها. إذا حطيتها نقرا أرقامها ونعدّل سعراتك وبروتينك على كتلة عضلك.','Your plan works without it. If you add one, we read its numbers and tune your calories and protein to your lean mass.')}</p>
+  <div class="row"><button class="btn" data-a="ibPhoto" data-v="cam">${I.cam}${X('صوّرها','Scan')}</button><button class="btn ghost" data-a="ibPhoto" data-v="lib">${I.pic}${X('الصور','Photos')}</button><button class="btn ghost" data-a="ibPhoto" data-v="pdf">${I.note}PDF</button></div>
+  <button class="btn ghost sm" style="margin-top:8px" data-a="ibManual">${X('اكتب الأرقام يدوي','Type the numbers')}</button>
+  <p class="why">${X('الصورة تنرسل للذكاء الاصطناعي عشان القراءة بس، وما تنحفظ عندنا. الأرقام تنحفظ بجهازك.','The image is sent to AI only to read it and isn’t stored by us. The numbers stay on your device.')}</p>`;
+ if(h.st==='busy')return `${head}${pic}<div class="info">${I.spark}<span>${X('قاعد أقرا الإنبادي…','Reading your InBody…')}</span></div>`;
+ if(h.st==='err')return `${head}${pic}<div class="info">${I.alert}<span>${esc(h.err)}</span></div><div class="row"><button class="btn" data-a="ibPhoto" data-v="cam">${I.cam}${X('مرة ثانية','Try again')}</button><button class="btn ghost" data-a="ibManual">${X('اكتب يدوي','Type it')}</button></div>`;
+ const v=h.v;
+ return `${head}${pic}${h.img?`<p class="why" style="margin-top:6px">${X('تأكد من الأرقام وعدّل أي غلط — قراءة الذكاء الاصطناعي ممكن تخطي.','Check the numbers and fix anything wrong — the AI reading can make mistakes.')}</p>`:''}
+ ${v.alts&&v.alts.length>1?`<div class="info">${I.alert}<span>${X(`التاريخ بالورقة «${esc(v.raw)}» — أي واحد تقصد؟`,`The sheet says “${esc(v.raw)}” — which date is it?`)}<span class="chips" style="margin-top:6px">${v.alts.map(x=>`<button class="chip ${v.d===x?'on':''}" data-a="ibDate" data-v="${x}">${fmtD(x)}</button>`).join('')}</span></span></div>`:''}
+ <div class="ibg"><div><p class="label">${X('التاريخ','Date')} ${v.raw?`<small>(${X('من الورقة','from the sheet')})</small>`:''}</p><input class="input" type="date" data-ib="d" value="${esc(v.d||dkey())}" max="${dkey()}"></div>
+ ${IBF.map(f=>`<div><p class="label">${X(f[1],f[2])} <small>(${ibUnit(f[3])})</small></p><input class="input num" inputmode="decimal" data-ib="${f[0]}" value="${ibOut(f[0],v[f[0]])}" placeholder="—"></div>`).join('')}</div>
+ <div id="ibPrev">${ibPrev()}</div>
+ <button class="btn" style="margin-top:8px" data-a="ibApply">${I.check}${S.profile?X('اعتمد وعدّل برنامجي','Apply & update my plan'):X('احفظ','Save')}</button>
+ ${S.profile?`<button class="btn ghost sm" style="margin-top:6px" data-a="ibApply" data-v="only">${X('احفظها بس بدون تعديل','Just save it, no changes')}</button>`:''}`}
+function ibReadInputs(){if(!sheet||sheet.t!=='ib'||!sheet.v)return;document.querySelectorAll('[data-ib]').forEach(i=>{const k=i.dataset.ib;if(k==='d'){sheet.v.d=i.value||dkey();return}const n=num(i.value);sheet.v[k]=n==null?null:IBF.find(f=>f[0]===k)[3]==='w'?wIn(n):n})}
+document.addEventListener('change',e=>{if(e.target.matches('[data-ib]')){ibReadInputs();const p=$('#ibPrev');if(p)p.innerHTML=ibPrev()}});
+function ibCard(){const L=S.inbody;
+ if(!L.length)return `<div class="sec"><b>${X('الإنبادي','InBody')}</b><button data-a="ibOpen">${I.plus.replace('<svg','<svg style="width:15px;height:15px;vertical-align:-3px"')} ${X('أضف','Add')}</button></div><p class="why" style="margin:0 2px 6px">${X('اختياري — صوّرها أو ارفعها PDF ونعدّل برنامجك عليها ونتابع دهونك وعضلك.','Optional — snap or upload a PDF and we’ll tune your plan and track fat and muscle.')}</p>`;
+ const l=L[L.length-1],pv=L.length>1?L[L.length-2]:null;
+ const d=(k,goodDown)=>{if(!pv||l[k]==null||pv[k]==null)return '';const x=Math.round((l[k]-pv[k])*10)/10;if(!x)return '';const shown=IBF.find(f=>f[0]===k)[3]==='w'?wOut(Math.abs(x)):Math.abs(x);return ` <span class="ibd ${(x<0)===goodDown?'gd':'bd'}">${x>0?'▲':'▼'}${shown}</span>`};
+ const st=(k,lbl,u,gd)=>l[k]==null?'':`<div class="stat"><small>${lbl}</small><b class="num">${ibOut(k,l[k])}</b><em> ${u}</em>${d(k,gd)}</div>`;
+ return `<div class="sec"><b>${X('الإنبادي','InBody')}</b><button data-a="ibOpen">${I.plus.replace('<svg','<svg style="width:15px;height:15px;vertical-align:-3px"')} ${X('أضف','Add')}</button></div>
+ <div class="grid2">${st('bf',X('الدهون','Body fat'),'%',true)}${st('smm',X('العضل','Muscle'),wU(),false)}${st('fm',X('كتلة الدهون','Fat mass'),wU(),true)}${st('bmr',X('معدل الحرق','BMR'),'kcal',false)}</div>
+ <div class="card" style="padding:2px 12px;margin-top:8px">${L.slice().reverse().map(r=>`<div class="ibrow"><button class="tx" style="text-align:start" data-a="ibView" data-v="${r.id}">${fmtD(r.d)}<small> · ${r.w!=null?wOut(r.w)+' '+wU():''}${r.bf!=null?' · '+X('دهون','fat')+' '+r.bf+'%':''}${r.smm!=null?' · '+X('عضل','muscle')+' '+wOut(r.smm):''}</small></button>${I.chev.replace('<svg','<svg style="width:16px;height:16px;color:var(--muted)"')}<button class="x" data-a="ibDel" data-v="${r.id}" aria-label="${X('احذف','Delete')}">${I.trash}</button></div>`).join('')}</div>
+ <p class="why">${pv?X('الأرقام فوق مقارنة بالإنبادي اللي قبله (الأخضر = تحسّن). اضغط أي تاريخ تشوف تفاصيله.','Above compares with your previous InBody (green = better). Tap a date for details.'):X('اضغط التاريخ تشوف التفاصيل.','Tap the date for details.')}</p>`}
+function ibvSheet(){const L=S.inbody,i=L.findIndex(r=>r.id===sheet.id);if(i<0){sheet=null;return ''}const r=L[i],pv=i>0?L[i-1]:null,f0=L[0];
+ const good={w:null,bf:true,smm:false,fm:true,bmr:false,vf:true};
+ const ch=(k,b)=>{if(!b||r[k]==null||b[k]==null)return '<span class="ibd">—</span>';const x=Math.round((r[k]-b[k])*10)/10;if(!x)return '<span class="ibd">0</span>';const g=good[k];const sh=IBF.find(f=>f[0]===k)[3]==='w'?wOut(Math.abs(x)):Math.abs(x);return `<span class="ibd ${g==null?'':(x<0)===g?'gd':'bd'}">${x>0?'▲':'▼'}${sh}</span>`};
+ return `<h3>${I.scale.replace('<svg','<svg style="width:22px;height:22px;color:var(--acc)"')} ${X('إنبادي','InBody')} · ${fmtD(r.d)}</h3>
+ <div class="card" style="padding:4px 12px"><div class="kv" style="font-size:12px"><span></span><span style="display:flex;gap:14px"><span style="min-width:62px;text-align:center">${X('القراءة','Value')}</span><span style="min-width:52px;text-align:center">${pv?X('عن اللي قبله','vs previous'):''}</span><span style="min-width:52px;text-align:center">${i>0?X('عن أول وحدة','vs first'):''}</span></span></div>
+ ${IBF.map(f=>`<div class="kv"><span>${X(f[1],f[2])}</span><span style="display:flex;gap:14px;align-items:center"><b class="num" style="min-width:62px;text-align:center">${r[f[0]]==null?'—':ibOut(f[0],r[f[0]])+' <small style="color:var(--muted);font-weight:500">'+ibUnit(f[3])+'</small>'}</b><span style="min-width:52px;text-align:center">${pv?ch(f[0],pv):''}</span><span style="min-width:52px;text-align:center">${i>0?ch(f[0],f0):''}</span></span></div>`).join('')}</div>
+ ${pv?`<p class="why">${X(`اللي قبله: ${fmtD(pv.d)} · أول وحدة: ${fmtD(f0.d)}`,`Previous: ${fmtD(pv.d)} · First: ${fmtD(f0.d)}`)}</p>`:`<p class="why">${X('هذي أول إنبادي — الجاية بتنقارن فيها.','Your first InBody — the next ones will be compared to it.')}</p>`}
+ <div class="row" style="margin-top:8px"><button class="btn ghost" data-a="ibDel" data-v="${r.id}">${I.trash}${X('احذف','Delete')}</button><button class="btn" data-a="closeSheet">${X('تم','Done')}</button></div>`}
+Object.assign(A,{
+ ibOpen(){sheet={t:'ib',st:'pick'};renderSheet()},
+ ibDate(v){ibReadInputs();sheet.v.d=v;renderSheet()},
+ ibView(id){sheet={t:'ibv',id};renderSheet()},
+ closeSheet(){sheet=null;renderSheet()},
+ ibManual(){if(!sheet||sheet.t!=='ib')return;sheet.st='review';sheet.v=sheet.v||{d:dkey()};renderSheet()},
+ ibGoal(v){ibReadInputs();sheet.goal=v||null;const p=$('#ibPrev');if(p)p.innerHTML=ibPrev()},
+ ibPhoto(v){const inp=document.createElement('input');inp.type='file';inp.accept=v==='pdf'?'application/pdf':'image/*';if(v==='cam')inp.setAttribute('capture','environment');inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f||!sheet||sheet.t!=='ib')return;const sh=sheet;let img;
+   sh.st='busy';sh.img=null;renderSheet();
+   try{img=/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?await pdfToImg(f):await ibShrink(f)}catch(e){sh.st='err';sh.err=X('ما قدرنا نفتح الملف. جرّب صورة بدال.','Couldn’t open the file. Try a photo instead.');renderSheet();return}
+   sh.img=img;renderSheet();
+   try{const j=await ibRead(img);if(sheet!==sh)return;
+    if(!j||j.is_body_comp===false){sh.st='err';sh.err=X('ما لقيت ورقة إنبادي واضحة. صوّرها كاملة من قريب وبإضاءة زينة.','No clear InBody sheet found. Capture the whole sheet up close in good light.')}
+    else{const c=ibClean({w:j.weight_kg,bf:j.body_fat_pct,smm:j.smm_kg,fm:j.fat_mass_kg,bmr:j.bmr_kcal,vf:j.visceral_fat_level});const dd=/^\d{4}-\d\d-\d\d$/.test(j.date||'')&&j.date<=dkey()?j.date:dkey();const alt=ibAlt(j.date_raw);
+     if(c.w==null&&c.bf==null&&c.smm==null){sh.st='err';sh.err=X('ما قدرت أقرا الأرقام. صوّرها أوضح أو اكتبها يدوي.','Couldn’t read the numbers. Try a clearer photo or type them.')}else{sh.st='review';sh.v=Object.assign({d:alt?alt[0]:dd,raw:alt?j.date_raw:null,alts:alt},c)}}}
+   catch(e){if(sheet!==sh)return;sh.st='err';sh.err=navigator.onLine===false?X('ما في إنترنت — جرّب بعدين أو اكتب يدوي.','You’re offline — try later or type it.'):X('ما قدرنا نقرا الإنبادي الحين. جرّب مرة ثانية أو اكتب يدوي.','Couldn’t read it right now. Try again or type it.')}
+   renderSheet()};
+  inp.click()},
+ ibApply(v){ibReadInputs();const h=sheet;if(!h||!h.v)return;const c=ibClean(h.v);if(c.w==null&&c.bf==null&&c.smm==null&&c.bmr==null)return toast(X('اكتب رقم واحد على الأقل','Enter at least one number'));
+  const d=h.v.d&&h.v.d<=dkey()?h.v.d:dkey();const rec=Object.assign({id:uid(),d,src:'inbody'},c);
+  S.inbody=S.inbody.filter(r=>r.d!==d);S.inbody.push(rec);S.inbody.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+  const latest=S.inbody[S.inbody.length-1]===rec;
+  if(rec.w!=null){S.weights=S.weights.filter(w=>!(w.d===d&&w.src==='inbody'));S.weights.push({id:uid(),d,kg:rec.w,src:'inbody'})}
+  let msg=X('انحفظ الإنبادي','InBody saved');
+  if(v!=='only'&&S.profile&&latest){const p=S.profile,old=calc(p);if(rec.w!=null)p.w=rec.w;if(rec.bf!=null)p.bf=rec.bf;if(rec.bmr){p.ibBmr=rec.bmr;p.ibD=d}else{p.ibBmr=null;p.ibD=null}if(h.goal)p.goal=h.goal;S.goals=null;const nw=calc(p);
+   if(nw)msg=X(`تعدّل برنامجك: ${nw.target} سعرة · بروتين ${nw.p} غ`,`Plan updated: ${nw.target} kcal · protein ${nw.p} g`)}
+  else if(v!=='only'&&!latest)msg=X('انحفظ — بس فيه إنبادي أحدث منه، فبرنامجك ماشي على الأحدث','Saved — a newer InBody exists, so your plan follows that one');
+  save();sheet=null;renderSheet();render();toast(msg)},
+ ibDel(id){const L=S.inbody,i=L.findIndex(r=>r.id===id);if(i<0)return;const r=L[i];L.splice(i,1);const wi=S.weights.findIndex(w=>w.d===r.d&&w.src==='inbody');const wr=wi>=0?S.weights.splice(wi,1)[0]:null;if(sheet&&sheet.t==='ibv'){sheet=null;renderSheet()}save();render();
+  toast(X('انحذف الإنبادي','InBody deleted'),()=>{L.splice(i,0,r);if(wr)S.weights.push(wr);save();render()})}
+});
+
+// ===== الكارديو: صورة شاشة الجهاز أو لقطة من الساعة/Health/هواوي → الذكاء الاصطناعي يقرا → تراجع → ينحفظ =====
+const CDT={treadmill:['سير','Treadmill'],bike:['دراجة','Bike'],elliptical:['إليبتكال','Elliptical'],rower:['تجديف','Rower'],stairs:['درج','Stair climber'],walk:['مشي برا','Outdoor walk'],run:['ركض برا','Outdoor run'],other:['ثاني','Other']};
+const CDMET={bike:7,elliptical:5,rower:7,stairs:9,walk:3.8,run:9,other:6,treadmill:5};
+const cdKg=()=>{const l=typeof sortedW==='function'?sortedW():[];return (l.length?l[l.length-1].kg:null)||(S.profile&&S.profile.w)||75};
+function cdEst(v){const min=+v.min;if(!(min>0))return null;const kg=cdKg();let sp=+v.speed||0;if(!sp&&+v.km>0)sp=+v.km/(min/60);
+ if((v.type==='treadmill'||v.type==='walk'||v.type==='run')&&sp>0){const S_=sp*1000/60,G=(v.type==='treadmill'?(+v.incline||0):0)/100;const vo2=sp<=7.5?0.1*S_+1.8*S_*G+3.5:0.2*S_+0.9*S_*G+3.5;return Math.round(vo2*kg/1000*5*min)}
+ return Math.round((CDMET[v.type]||6)*3.5*kg/200*min)}
+const cdKcal=r=>r.kcal>0?r.kcal:(cdEst(r)||0);
+function cdWeek(){const from=addDays(dkey(),-6);const l=S.cardio.filter(r=>r.d>=from&&r.d<=dkey());return {n:l.length,min:l.reduce((a,r)=>a+(+r.min||0),0),kcal:l.reduce((a,r)=>a+cdKcal(r),0)}}
+const cdDur=m=>{m=+m||0;const t=Math.round(m*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+async function cdRead(img){const prompt=`This is a photo of a cardio machine display (treadmill, bike, elliptical, rower, stair climber) or a screenshot of a workout summary from Apple Health, Apple Fitness / Apple Watch, Huawei Health, Samsung Health, Garmin, Strava or a similar app. Read the workout numbers. Return ONLY JSON: {"is_cardio": true or false, "type": one of "treadmill","bike","elliptical","rower","stairs","walk","run","other", "date": "YYYY-MM-DD" only if a date is shown, else null, "duration_min": total time in minutes as a decimal (convert mm:ss or h:mm:ss), "distance_km": number (convert miles to km) or null, "kcal": active calories if shown (prefer active over total) or null, "avg_hr": average heart rate or null, "speed_kmh": average or current speed in km/h (convert mph) or null, "incline_pct": incline percent or null}. Use only numbers that are visible; never invent one (use null). Ignore reflections on the screen.`;
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);
+ try{const r=await fetch(MEALW+'/vision',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image:img})});let j=await r.json().catch(()=>null);
+  if(j&&typeof j.text==='string'){try{j=JSON.parse(j.text.replace(/^[^{]*/,'').replace(/[^}]*$/,''))}catch(e){}}
+  if(!r.ok||!j||j.error)throw new Error('ai');return j}finally{clearTimeout(tm)}}
+function cdClean(o){const n=(v,lo,hi)=>{v=+v;return isFinite(v)&&v>=lo&&v<=hi?Math.round(v*100)/100:null};return {min:n(o.min,0.5,600),km:n(o.km,0.01,300),kcal:(v=>v==null?null:Math.round(v))(n(o.kcal,1,5000)),hr:(v=>v==null?null:Math.round(v))(n(o.hr,40,230)),speed:n(o.speed,0.5,60),incline:n(o.incline,-5,40)}}
+const CDF=[['min','المدة','Duration',()=>X('دقيقة:ثانية','min:sec')],['km','المسافة','Distance',()=>'km'],['kcal','السعرات','Calories',()=>'kcal'],['speed','السرعة','Speed',()=>'km/h'],['incline','الميلان','Incline',()=>'%'],['hr','متوسط النبض','Avg heart rate',()=>'bpm']];
+function cdSheet(){const h=sheet;const head=`<h3>${I.heart.replace('<svg','<svg style="width:22px;height:22px;color:var(--acc)"')} ${X('سجّل كارديو','Log cardio')}</h3>`;
+ const pic=h.img?`<img src="${h.img}" alt="" style="width:100%;max-height:170px;object-fit:contain;border-radius:12px;background:#000;display:block">`:'';
+ if(h.st==='pick')return `${head}<p class="why" style="margin-bottom:8px">${X('صوّر شاشة الجهاز بآخر التمرين، أو ارفع لقطة من Health أو الساعة أو هواوي — ونقرا الأرقام.','Snap the machine screen at the end, or upload a screenshot from Health, your watch or Huawei — we’ll read the numbers.')}</p>
+  <div class="row"><button class="btn" data-a="cdPhoto" data-v="cam">${I.cam}${X('صوّر الجهاز','Snap machine')}</button><button class="btn ghost" data-a="cdPhoto" data-v="lib">${I.pic}${X('لقطة شاشة','Screenshot')}</button></div>
+  <button class="btn ghost sm" style="margin-top:8px" data-a="cdManual">${X('اكتبه يدوي','Type it in')}</button>
+  <p class="why">${X('الصورة تنرسل للذكاء الاصطناعي عشان القراءة بس، وما تنحفظ عندنا.','The image is sent to AI only to read it and isn’t stored by us.')}</p>`;
+ if(h.st==='busy')return `${head}${pic}<div class="info">${I.spark}<span>${X('قاعد أقرا الأرقام…','Reading the numbers…')}</span></div>`;
+ if(h.st==='err')return `${head}${pic}<div class="info">${I.alert}<span>${esc(h.err)}</span></div><div class="row"><button class="btn" data-a="cdPhoto" data-v="cam">${I.cam}${X('مرة ثانية','Try again')}</button><button class="btn ghost" data-a="cdManual">${X('اكتب يدوي','Type it')}</button></div>`;
+ const v=h.v;const est=cdEst(v);
+ return `${head}${pic}${h.img?`<p class="why" style="margin-top:6px">${X('تأكد من الأرقام وعدّل أي غلط.','Check the numbers and fix anything wrong.')}</p>`:''}
+ <p class="label">${X('النوع','Type')}</p><div class="ctype">${Object.keys(CDT).map(k=>`<button class="chip ${v.type===k?'on':''}" data-a="cdType" data-v="${k}">${X(CDT[k][0],CDT[k][1])}</button>`).join('')}</div>
+ <div class="ibg" style="margin-top:4px"><div><p class="label">${X('التاريخ','Date')}</p><input class="input" type="date" data-cd="d" value="${esc(v.d||dkey())}" max="${dkey()}"></div>
+ ${CDF.map(f=>`<div><p class="label">${X(f[1],f[2])} <small>(${f[3]()})</small></p><input class="input num" inputmode="decimal" data-cd="${f[0]}" value="${v[f[0]]==null?'':f[0]==='min'?cdDur(v.min):v[f[0]]}" placeholder="${f[0]==='kcal'&&est?'~'+est:'—'}"></div>`).join('')}</div>
+ <div id="cdEst">${cdEstLine(v)}</div>
+ <button class="btn" style="margin-top:8px" data-a="cdSave">${I.check}${X('احفظ','Save')}</button>`}
+function cdEstLine(v){const est=cdEst(v);if(v.kcal>0)return `<p class="why">${X('السعرات من الجهاز/الساعة — عادة تكون أعلى شوي من الحقيقة.','Calories from the machine/watch — these usually run a bit high.')}${est?` ${X('تقديرنا:','Our estimate:')} ~${est}`:''}</p>`;
+ return est?`<p class="why">${X(`ما في سعرات؟ بنحسبها تقديري من وزنك والمدة والسرعة: ~${est} سعرة.`,`No calories? We’ll estimate from your weight, time and speed: ~${est} kcal.`)}</p>`:''}
+function cdReadInputs(){if(!sheet||sheet.t!=='cd'||!sheet.v)return;document.querySelectorAll('[data-cd]').forEach(i=>{const k=i.dataset.cd;if(k==='d'){sheet.v.d=i.value||dkey();return}let raw=i.value.trim();if(k==='min'&&/^\d+:\d{1,2}(:\d{1,2})?$/.test(raw)){const p=raw.split(':').map(Number);sheet.v.min=p.length===3?p[0]*60+p[1]+p[2]/60:p[0]+p[1]/60;return}const n=num(raw);sheet.v[k]=n})}
+document.addEventListener('change',e=>{if(e.target.matches('[data-cd]')){cdReadInputs();const p=$('#cdEst');if(p)p.innerHTML=cdEstLine(sheet.v)}});
+function cdCard(){const L=S.cardio,w=cdWeek();if(!L.length)return '';
+ return `<div class="sec"><b>${X('الكارديو','Cardio')}</b><span>${X('هالأسبوع','This week')}: <bdi dir="ltr">${r0(w.min)} ${X('د','min')} · ~${r0(w.kcal)} kcal</bdi></span></div>
+ <div class="card" style="padding:2px 12px;margin-bottom:6px">${L.slice().reverse().slice(0,8).map(r=>`<div class="ibrow"><div class="tx">${X(CDT[r.type]?CDT[r.type][0]:'كارديو',CDT[r.type]?CDT[r.type][1]:'Cardio')} · <span class="num">${cdDur(r.min)}</span><small> · ${fmtD(r.d)}${r.km?` · <bdi dir="ltr">${r.km} km</bdi>`:''} · <bdi dir="ltr">${r.kcal>0?r.kcal:'~'+cdKcal(r)} kcal</bdi>${r.incline?` · <bdi dir="ltr">${r.incline}%</bdi>`:''}</small></div><button class="x" data-a="cdDel" data-v="${r.id}" aria-label="${X('احذف','Delete')}">${I.trash}</button></div>`).join('')}</div>
+ <p class="why" style="margin:0 4px 6px">${X('سعرات الكارديو ما تنضاف على أكلك اليومي (عشان ما نحسبها مرتين).','Cardio calories aren’t added to your food budget (to avoid double counting).')}</p>`}
+Object.assign(A,{
+ cdOpen(){sheet={t:'cd',st:'pick'};renderSheet()},
+ cdManual(){if(!sheet||sheet.t!=='cd')return;sheet.st='review';sheet.v=sheet.v||{d:dkey(),type:'treadmill'};renderSheet()},
+ cdType(v){cdReadInputs();sheet.v.type=v;renderSheet()},
+ cdPhoto(v){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(v==='cam')inp.setAttribute('capture','environment');inp.style.display='none';document.body.appendChild(inp);
+  inp.onchange=async()=>{const f=inp.files[0];inp.remove();if(!f||!sheet||sheet.t!=='cd')return;const sh=sheet;let img;
+   try{img=await ibShrink(f)}catch(e){sh.st='err';sh.err=X('ما قدرنا نفتح الصورة','Couldn’t open the photo');renderSheet();return}
+   sh.img=img;sh.st='busy';renderSheet();
+   try{const j=await cdRead(img);if(sheet!==sh)return;
+    if(!j||j.is_cardio===false){sh.st='err';sh.err=X('ما لقيت أرقام كارديو واضحة. صوّر الشاشة من قريب وبدون انعكاس.','No clear cardio numbers found. Get closer and avoid reflections.')}
+    else{const c=cdClean({min:j.duration_min,km:j.distance_km,kcal:j.kcal,hr:j.avg_hr,speed:j.speed_kmh,incline:j.incline_pct});
+     if(c.min==null&&c.km==null&&c.kcal==null){sh.st='err';sh.err=X('ما قدرت أقرا الأرقام. جرّب صورة أوضح أو اكتبها يدوي.','Couldn’t read the numbers. Try a clearer photo or type them.')}
+     else{const dd=/^\d{4}-\d\d-\d\d$/.test(j.date||'')&&j.date<=dkey()?j.date:dkey();sh.st='review';sh.v=Object.assign({d:dd,type:CDT[j.type]?j.type:'other'},c)}}}
+   catch(e){if(sheet!==sh)return;sh.st='err';sh.err=navigator.onLine===false?X('ما في إنترنت — اكتبه يدوي.','You’re offline — type it in.'):X('ما قدرنا نقرا الصورة الحين. جرّب مرة ثانية أو اكتبها يدوي.','Couldn’t read it right now. Try again or type it.')}
+   renderSheet()};
+  inp.click()},
+ cdSave(){cdReadInputs();const h=sheet;if(!h||!h.v)return;const c=cdClean(h.v);if(!c.min)return toast(X('اكتب المدة على الأقل','Enter the duration at least'));
+  const rec=Object.assign({id:uid(),d:h.v.d&&h.v.d<=dkey()?h.v.d:dkey(),type:h.v.type||'other',src:h.img?'photo':'manual'},c);S.cardio.push(rec);S.cardio.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+  save();sheet=null;renderSheet();render();toast(X(`انحفظ: ${cdDur(rec.min)} · ${rec.kcal||'~'+cdKcal(rec)} سعرة`,`Saved: ${cdDur(rec.min)} · ${rec.kcal||'~'+cdKcal(rec)} kcal`))},
+ cdDel(id){const L=S.cardio,i=L.findIndex(r=>r.id===id);if(i<0)return;const r=L.splice(i,1)[0];save();render();toast(X('انحذف','Deleted'),()=>{L.splice(i,0,r);save();render()})}
+});
 function readSession(){const a=S.active;if(!a)return;document.querySelectorAll('[data-ss]').forEach(i=>{const [x,y,f]=i.dataset.ss.split('.');const v=i.value.trim(),n=num(v);a.ex[+x].sets[+y][f]=v===''||n==null?'':f==='w'?Math.round(wIn(n)*1000)/1000:n});document.querySelectorAll('[data-sn]').forEach(i=>a.ex[+i.dataset.sn].note=i.value);const n=$('[data-snote]');if(n)a.note=n.value;save()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(A[a]){rollDay();if(a!=='closeBg'&&b.tagName!=='INPUT')e.preventDefault();A[a](b.dataset.v,e)}});
 document.addEventListener('input',e=>{if(e.target.id==='fSearch'){sheet.q=e.target.value;$('#fList').innerHTML=sampleList(sheet.q)}});
